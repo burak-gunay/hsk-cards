@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { schedule, plan, nextWord, dayKey, dayStart, group, stepsLeft } from '../app/js/srs.js';
-import { checkPinyin, checkMeaning, checkHanzi } from '../app/js/answers.js';
+import { checkPinyin, checkMeaning, checkHanzi, overlaps, wrongChoices } from '../app/js/answers.js';
 import { stampedWorker } from '../tools/stamp.mjs';
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
@@ -176,6 +176,17 @@ test('typed meaning', () => {
   assert.ok(checkMeaning(word('是'), 'to be'));
   assert.ok(!checkMeaning(word('茶'), 'ten'));
   assert.ok(!checkMeaning(word('爱'), ''));
+});
+
+test('a wrong choice in a quiz is never another meaning of the same characters', () => {
+  const all = levels.flatMap(({ file }) => JSON.parse(read(`app/data/${file}`)));
+  for (const w of all) {
+    const choices = wrongChoices(w, all);
+    assert.ok(choices.length >= 3, w.id);
+    for (const s of all.filter((x) => x.w === w.w)) assert.ok(!choices.some((c) => c.w === w.w || overlaps(c, s)), w.id);
+  }
+  const can = all.find((w) => w.w === '会' && w.en.startsWith('can'));
+  assert.ok(!wrongChoices(can, all).some((c) => c.w === '会议'));
 });
 
 test('merging a backup keeps the newest result per word', async () => {

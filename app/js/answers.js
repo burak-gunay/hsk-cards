@@ -53,6 +53,12 @@ export const typeable = (word) => !/particle|measure word|prefix|suffix/.test(wo
 
 export const overlaps = (a, b) => meanings(a).some((m) => meanings(b).includes(m));
 
+// Words that are safe to offer as wrong answers. 会 is both "can" and "meeting", so 会议 (meeting) is never offered for either.
+export function wrongChoices(word, words) {
+  const same = [word, ...words.filter((w) => w.w === word.w)];
+  return words.filter((w) => w.w !== word.w && !same.some((s) => overlaps(w, s)));
+}
+
 const hanzi = (s) => s.normalize('NFKC').replace(/[^\p{Script=Han}]/gu, '');
 // 面条 is as good as 面条儿, but 哪 is not 哪儿.
 const withoutEr = (w) => (w.length > 2 && w.endsWith('儿') ? w.slice(0, -1) : w);
