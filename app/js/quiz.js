@@ -1,6 +1,6 @@
 import { h, zh, show as render } from './dom.js';
 import { state } from './store.js';
-import { checkPinyin, checkMeaning, typeable, overlaps } from './answers.js';
+import { checkPinyin, checkMeaning, checkHanzi, typeable, overlaps } from './answers.js';
 import { grid, soundButton, sayWord } from './parts.js';
 
 const LENGTH = 10;
@@ -9,6 +9,7 @@ const KINDS = [
   { id: 'hanzi', name: 'Pick the characters', note: 'See English, choose the Chinese' },
   { id: 'listen', name: 'Listen and pick', note: 'Hear a word, choose the characters' },
   { id: 'type-pinyin', name: 'Type the pinyin', note: 'Tones are optional: ni hao, ni3 hao3 or nǐ hǎo' },
+  { id: 'type-hanzi', name: 'Type the characters', note: 'See English, type Chinese. Needs a Chinese keyboard' },
   { id: 'type-meaning', name: 'Type the meaning', note: 'Any listed meaning counts' },
 ];
 let everyWord = false;
@@ -52,7 +53,8 @@ function run(view, words, pool, kind) {
     if (i === questions.length) { finish(); return; }
     const word = questions[i];
     const typing = kind.id.startsWith('type');
-    const prompt = kind.id === 'hanzi' ? h('p.meaning.prompt', null, word.en)
+    const prompt = kind.id === 'type-hanzi' ? h('div.listen.prompted', null, h('p.meaning.prompt', null, word.en), soundButton(word))
+      : kind.id === 'hanzi' ? h('p.meaning.prompt', null, word.en)
       : kind.id === 'listen' ? h('div.listen', null, soundButton(word)) : grid(word.w);
     const below = h('div.below');
     const section = h('section.card', null, h('div.face', null, prompt));
@@ -73,18 +75,27 @@ function run(view, words, pool, kind) {
 
     if (typing) {
       const input = h('input', { type: 'text', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', enterkeyhint: 'done',
-        'aria-label': kind.name, placeholder: kind.id === 'type-pinyin' ? 'Pinyin' : 'English meaning' });
+        'aria-label': kind.name, placeholder: { 'type-pinyin': 'Pinyin', 'type-hanzi': 'Chinese characters' }[kind.id] ?? 'English meaning',
+        lang: kind.id === 'type-hanzi' ? 'zh-Hans' : 'en',
+        // With a Chinese keyboard, Enter first picks a character. That press must not submit the answer.
+        onkeydown: (e) => { if (e.key === 'Enter' && (e.isComposing || e.keyCode === 229)) e.preventDefault(); } });
+      const tip = h('p.note', { role: 'status', hidden: true }, 'Switch to your Chinese keyboard and type the characters.');
       const submit = h('button.primary', { type: 'submit' }, 'Check');
       const form = h('form.answer', { onsubmit: (e) => {
         e.preventDefault();
         if (!input.value.trim() || input.readOnly) return;
+        const typed = kind.id === 'type-hanzi' ? checkHanzi(word, input.value, words) : null;
+        if (typed === 'empty') { tip.hidden = false; return; }
+        tip.remove();
         input.readOnly = true;
         submit.remove();
         if (kind.id === 'type-pinyin') {
           const r = checkPinyin(word, input.value);
           done(r === 'right', r === 'tones' ? 'Right sounds, but check the tones.' : null);
+        } else if (typed) {
+          done(typed !== 'wrong', typed.w ? `${typed.w} works too. This card was:` : null);
         } else done(checkMeaning(word, input.value));
-      } }, input, submit);
+      } }, input, tip, submit);
       below.append(form);
       paint();
       input.focus();

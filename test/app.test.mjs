@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { schedule, plan, nextWord, dayKey, dayStart, group, stepsLeft } from '../app/js/srs.js';
-import { checkPinyin, checkMeaning } from '../app/js/answers.js';
+import { checkPinyin, checkMeaning, checkHanzi } from '../app/js/answers.js';
 import { stampedWorker } from '../tools/stamp.mjs';
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
@@ -139,6 +139,15 @@ test('typed pinyin', () => {
   for (const t of ['shei', 'shui2']) assert.equal(checkPinyin(word('谁'), t), 'right', t);
   for (const t of ['bú kèqi', 'bu4 ke4 qi5']) assert.equal(checkPinyin(word('不客气'), t), 'right', t);
   assert.equal(checkPinyin(word('爱'), ''), 'wrong');
+});
+
+test('typed characters', () => {
+  const check = (w, t) => { const r = checkHanzi(word(w), t, deck); return r.w ?? r; };
+  for (const [w, t] of [['你好', '你好'], ['你好', ' 你好。'], ['面条儿', '面条'], ['面条儿', '面条儿'], ['有点儿', '有点']]) assert.equal(check(w, t), 'right', t);
+  for (const [w, t] of [['商店', '店'], ['哪儿', '哪里'], ['星期日', '星期天'], ['汉语', '中文']]) assert.equal(check(w, t), t);
+  for (const [w, t] of [['哪儿', '哪'], ['女儿', '女'], ['她们', '他们'], ['它', '他'], ['茶', '菜'], ['医生', '医院'], ['买', '卖']]) assert.equal(check(w, t), 'wrong', t);
+  for (const t of ['ni hao', '', '。']) assert.equal(check('你好', t), 'empty');
+  for (const w of deck) assert.equal(checkHanzi(w, w.w, deck), 'right');
 });
 
 test('typed meaning', () => {

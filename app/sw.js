@@ -1,5 +1,5 @@
 // Keeps a full copy of the app on the device. `npm run build` fills in these two lines.
-const VERSION = 'ead0793229';
+const VERSION = '9054dfa43a';
 const FILES = ["./","data/hsk1.json","data/levels.json","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png","index.html","js/answers.js","js/app.js","js/audio.js","js/dom.js","js/parts.js","js/quiz.js","js/settings.js","js/srs.js","js/store.js","js/study.js","js/words.js","manifest.webmanifest","style.css"];
 const PREFIX = 'hsk-cards-';
 const CACHE = PREFIX + VERSION;

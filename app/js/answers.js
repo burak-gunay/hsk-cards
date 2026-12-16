@@ -52,3 +52,19 @@ export function checkMeaning(word, typed) {
 export const typeable = (word) => !/particle|measure word|prefix|suffix/.test(word.en);
 
 export const overlaps = (a, b) => meanings(a).some((m) => meanings(b).includes(m));
+
+const hanzi = (s) => s.normalize('NFKC').replace(/[^\p{Script=Han}]/gu, '');
+// 面条 is as good as 面条儿, but 哪 is not 哪儿.
+const withoutEr = (w) => (w.length > 2 && w.endsWith('儿') ? w.slice(0, -1) : w);
+const isThirdPerson = (w) => /^[他她它]/.test(w);
+
+// Returns 'right', 'wrong', 'empty' when no characters were typed, or the other word in the list that also fits.
+export function checkHanzi(word, typed, words) {
+  const t = hanzi(typed);
+  if (!t) return 'empty';
+  if (withoutEr(t) === withoutEr(word.w)) return 'right';
+  const other = words.find((w) => withoutEr(w.w) === withoutEr(t));
+  // 他, 她 and 它 are told apart by the prompt, so they don't stand in for each other.
+  if (!other || (isThirdPerson(other.w) && isThirdPerson(word.w)) || !overlaps(other, word)) return 'wrong';
+  return other;
+}

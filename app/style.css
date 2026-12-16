@@ -76,6 +76,8 @@ h2 { font-size: 1.05rem; }
 .sound { width: 44px; height: 44px; display: grid; place-items: center; color: var(--green); border-radius: 50%; flex: none; }
 .listen { display: grid; justify-items: center; gap: 14px; color: var(--soft); }
 .listen .sound { width: 108px; height: 108px; background: var(--sheet); border: 1.5px solid var(--grid); }
+.prompted .sound { width: 52px; height: 52px; } .prompted .prompt { color: var(--ink); }
+.listen.prompted svg { width: 24px; height: 24px; }
 .listen svg { width: 46px; height: 46px; }
 
 .hints { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; }
