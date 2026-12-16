@@ -19,10 +19,12 @@ Each device keeps its own progress. To catch a second device up, tick the words 
 
 All 11,000 official words are already in `official/syllabus.json`. They only need English and examples.
 
-1. Create `content/hsk2.txt` with one line per word, in the same format as `content/hsk1.txt`:
+1. Create `content/hsk4.txt` with one line per word, in the same format as `content/hsk3.txt`:
    `word | English | example sentence | translation`
 2. Run `npm run build`. It adds the official pinyin, works out pinyin for the sentences, lists any words still missing, and refuses words that aren't in that level.
 3. Run `npm test`, then push to `main`. The level appears under Settings > Levels.
+
+Where a character has a less common reading, spell it out after it: `我明天还{huán}书。`
 
 Example sentences can be left blank. If a sentence uses a name or word the syllabus lacks, the build says so; add it to `EXTRA` in `tools/pinyin.mjs`.
 

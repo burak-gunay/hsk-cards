@@ -1,7 +1,7 @@
 import { h, zh, toast, show as render } from './dom.js';
 import { state, toggleKnown } from './store.js';
 import { group } from './srs.js';
-import { example, reveal, soundButton } from './parts.js';
+import { example, soundButton } from './parts.js';
 
 const plain = (s) => s.normalize('NFD').replace(/[\u0300-\u036f' ]/g, '').toLowerCase();
 const STATUS = { new: 'Not started', learning: 'Learning', learned: 'Learned', known: 'Marked as known' };
@@ -16,13 +16,9 @@ export function home(view, words) {
     const statusLine = h('p.pos');
     const details = h('details', { ontoggle: () => {
       body.replaceChildren(...(details.open ? [
-        h('div.hints', null,
-          reveal('Pinyin', () => h('p.reveal.pinyin', null, w.p)),
-          reveal('Meaning', () => h('p.reveal', null, w.en)),
-          w.zh ? reveal('Example', () => example(w)) : null,
-          soundButton(w)),
-        statusLine] : []));
-    } }, h('summary', null, zh(w.w)), body);
+        h('div.word-top', null, statusLine, soundButton(w)),
+        w.zh ? example(w, true) : ''] : []));
+    } }, h('summary', null, zh(w.w, 'strong'), h('span.gloss', null, h('span.pinyin', null, w.p), h('span', null, w.en))), body);
     const tick = h('button.tick', { type: 'button', 'aria-label': `I know ${w.w}`, onclick: () => {
       if (!toggleKnown(w.id)) toast("Couldn't save your progress. This device may be out of storage.");
       refresh();
@@ -53,7 +49,7 @@ export function home(view, words) {
   } }, label));
 
   render(view,
-    h('header.top', null, h('h1', null, 'Words'), h('p', null, 'Tick the words you already know and they won\'t come up in Study. Untick one to bring it back.')),
+    h('header.top', null, h('h1', null, 'Words'), h('p', null, 'Tick the words you already know and they won\'t come up in Study. Tap a word for its example.')),
     h('input.search', { type: 'search', placeholder: 'Chinese, pinyin or English', 'aria-label': 'Search words', oninput: (e) => { query = plain(e.target.value.trim()); apply(); }, autocapitalize: 'off', autocorrect: 'off' }),
     h('div.segments.four', { role: 'group', 'aria-label': 'Show' }, filters),
     h('ul.words', null, rows.map((r) => r.el)), none);

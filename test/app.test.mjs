@@ -31,7 +31,26 @@ test('every level matches the official list, with unique ids and full content', 
       if (w.zh) assert.ok(w.zh.includes(w.w) && w.zp && w.tr, w.id);
     }
   }
-  assert.equal(deck.length, 300);
+  assert.deepEqual(levels.map((l) => [l.level, l.count]), [['1', 300], ['2', 200], ['3', 500]]);
+});
+
+const every = levels.flatMap((l) => JSON.parse(read(`app/data/${l.file}`)));
+
+test('every word in every level has a full example and accepts its own answers', () => {
+  for (const w of every) {
+    assert.ok(w.zh && w.zp && w.tr, w.id);
+    assert.ok(!/[{}|]/.test(w.zh + w.zp + w.tr + w.en), w.id);
+    assert.match(w.zh, /[。！？]$/, w.id);
+    assert.equal(checkHanzi(w, w.w, every), 'right', w.id);
+    for (const p of w.p.split('/')) assert.equal(checkPinyin(w, p), 'right', w.id);
+  }
+});
+
+test('words with the same characters keep their own reading', () => {
+  const get = (id) => every.find((w) => w.id === id);
+  assert.ok(get('过|guo').zp.includes('guo ') && get('过|guò').zp.startsWith('Guò'));
+  assert.ok(get('得|děi').zp.includes('děi') && get('得|dé').zp.includes('dé') && get('还|huán').zp.includes('huán'));
+  assert.notEqual(get('花1|huā').en, get('花2|huā').en);
 });
 
 test('a new word is learned in two steps, then spaced out', () => {

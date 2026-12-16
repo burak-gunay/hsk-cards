@@ -31,7 +31,7 @@ export function home(view, levels, reload) {
     h('section.group', null,
       h('h2', null, 'Study'),
       select('New words a day', 'newPerDay', [5, 10, 15, 20, 30].map((n) => [n, String(n)])),
-      select('Front of card', 'front', [['hanzi', 'Characters'], ['english', 'English'], ['sound', 'Sound']]),
+      select('Front of card', 'front', [['hanzi', 'Characters'], ['both', 'Characters and pinyin'], ['pinyin', 'Pinyin'], ['english', 'English'], ['sound', 'Sound']]),
       select('Voice speed', 'rate', [[0.6, 'Slow'], [0.8, 'Relaxed'], [1, 'Normal']])),
     h('section.group', null,
       h('h2', null, 'Levels'),

@@ -121,16 +121,20 @@ input[type="text"], input[type="search"] { width: 100%; min-height: 54px; paddin
 .missed em { font-style: normal; color: var(--green); }
 
 .segments.four { grid-template-columns: repeat(4, 1fr); }
-.words li { border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1fr 52px; align-items: start; }
-.tick { width: 52px; height: 52px; display: grid; place-items: center; }
+.words li { border-bottom: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) 52px; align-items: start; }
+.tick { width: 52px; height: 64px; display: grid; place-items: center; }
 .tick::before { content: ""; width: 26px; height: 26px; border: 1.5px solid var(--grid); border-radius: 50%; }
 .tick[aria-pressed="true"]::before { content: "\2713"; background: var(--green); border-color: var(--green); color: var(--on-green); font-weight: 700; font-size: 1rem; line-height: 24px; text-align: center; }
-.words summary { font-size: 1.5rem; padding: 10px 4px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; min-height: 52px; }
+.words summary { padding: 10px 4px; cursor: pointer; list-style: none; display: grid; grid-template-columns: 5.6rem 1fr auto; gap: 10px; align-items: center; min-height: 64px; }
+.words summary strong { font-size: 1.5rem; font-weight: 500; line-height: 1.2; }
+.gloss { display: grid; line-height: 1.35; font-size: .98rem; min-width: 0; }
 .words summary::-webkit-details-marker { display: none; }
 .words summary::after { content: ""; width: 9px; height: 9px; border: solid var(--soft); border-width: 0 2px 2px 0; transform: rotate(45deg); margin-right: 6px; }
 .words details[open] summary::after { transform: rotate(225deg); }
 .word-body { padding: 4px 4px 18px; display: grid; gap: 10px; } .word-body:empty { display: none; }
-.word-body > .hints { justify-content: flex-start; }
+.word-top { display: flex; justify-content: space-between; align-items: center; }
+.word-body .example { border: 0; padding: 0; justify-items: start; gap: 4px; }
+.word-body .example-row { width: 100%; padding: 0; justify-content: space-between; } .word-body .sentence { text-align: left; }
 .empty { color: var(--soft); }
 
 .group { display: grid; gap: 12px; } .group + .group { border-top: 1px solid var(--line); padding-top: 20px; }

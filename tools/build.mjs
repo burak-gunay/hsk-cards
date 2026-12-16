@@ -1,7 +1,7 @@
 // Builds app/data from official/syllabus.json + content/hskN.txt, then stamps the offline cache.
 // Usage: npm run build
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
-import { baseWord, mainLevel, makeDictionary, sentencePinyin } from './pinyin.mjs';
+import { baseWord, mainLevel, makeDictionary, readings, sentencePinyin } from './pinyin.mjs';
 import { stamp } from './stamp.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -32,16 +32,19 @@ for (const file of files) {
   const dictionary = makeDictionary(rows, Math.max(3, parseInt(level, 10)));
   const words = [];
   const missing = [];
+  const problems = [];
+  const pinyin = (text) => { try { return sentencePinyin(text, dictionary); } catch (e) { problems.push(e.message); return ''; } };
   for (const [, , word, py, pos] of official) {
-    const key = content.has(word) ? word : baseWord(word);
+    const key = [`${word} ${py}`, word, baseWord(word)].find((k) => content.has(k));
     const c = content.get(key);
     if (!c?.en) { missing.push(word); continue; }
     c.used = true;
     const out = { id: `${word}|${py}`, w: baseWord(word), p: py.replace('’', "'"), pos: posAtLevel(pos), en: c.en };
-    if (c.zh) Object.assign(out, { zh: c.zh, zp: sentencePinyin(c.zh, dictionary), tr: c.tr });
+    if (c.zh) Object.assign(out, { zh: readings(c.zh).text, zp: pinyin(c.zh), tr: c.tr });
     if (c.say) out.say = c.say;
     words.push(out);
   }
+  if (problems.length) throw new Error(`${file}:\n${problems.join('\n')}`);
   const unknown = [...content].filter(([, c]) => !c.used).map(([w]) => w);
   if (unknown.length) throw new Error(`${file}: not in the official HSK ${level} list: ${unknown.join(' ')}`);
   if (missing.length) console.warn(`HSK ${level}: ${missing.length} words have no English yet and are left out: ${missing.slice(0, 12).join(' ')}${missing.length > 12 ? ' ...' : ''}`);

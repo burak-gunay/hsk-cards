@@ -2,6 +2,9 @@
 
 // Things the syllabus doesn't list as words, or where the common reading differs from its first entry.
 const EXTRA = {
+  谢: 'xiè', 话: 'huà', 绿: 'lǜ', 瓶: 'píng', 相: 'xiàng', 画画儿: 'huà huàr',
+  学生们: 'xuéshēngmen', 看看: 'kànkan', 慢慢: 'mànmàn', 兔子: 'tùzi',
+  北京: 'Běijīng', 北京市: 'Běijīng Shì', 春节: 'Chūnjié',
   小明: 'Xiǎomíng', 王: 'Wáng', 英国: 'Yīngguó', 英国人: 'Yīngguórén', 中国人: 'Zhōngguórén',
   点儿: 'diǎnr', 玩儿: 'wánr', 后边: 'hòubian', 下边: 'xiàbian', 同学们: 'tóngxuémen', 孩子们: 'háizimen',
   有时间: 'yǒu shíjiān', 女生: 'nǚshēng', 杯: 'bēi', 没: 'méi', 零下: 'língxià', 得: 'de', 了: 'le', 地: 'de', 着: 'zhe', 还: 'hái', 都: 'dōu', 只: 'zhī',
@@ -33,13 +36,30 @@ const firstTone = (p) => {
   return 0;
 };
 
-export function sentencePinyin(text, { dict, chars }) {
+// Splits "我明天还{huán}书" into the plain sentence and the readings spelled out in it.
+export function readings(marked) {
+  let text = '';
+  const given = new Map();
+  for (const part of marked.split(/(\{[^}]*\})/)) {
+    if (!part.startsWith('{')) { text += part; continue; }
+    const p = part.slice(1, -1);
+    // One character per syllable: 还{huán} covers one, 毕业{bìyè} covers two.
+    const size = Math.max(1, [...p].filter((c) => firstTone(c)).length);
+    given.set(text.length - size, { w: text.slice(-size), p });
+  }
+  return { text, given };
+}
+
+export function sentencePinyin(marked, { dict, chars }) {
+  const { text, given } = readings(marked);
   const tokens = [];
   for (let i = 0; i < text.length; ) {
     if (PUNCT[text[i]]) { tokens.push({ punct: PUNCT[text[i]] }); i++; continue; }
+    if (given.has(i)) { tokens.push(given.get(i)); i += given.get(i).w.length; continue; }
     let w = '';
     for (let n = Math.min(6, text.length - i); n > 0; n--) {
-      if (dict.has(text.slice(i, i + n))) { w = text.slice(i, i + n); break; }
+      const crosses = [...given.keys()].some((at) => at > i && at < i + n);
+      if (!crosses && dict.has(text.slice(i, i + n))) { w = text.slice(i, i + n); break; }
     }
     if (!w && chars.has(text[i])) w = text[i];
     if (!w) throw new Error(`No pinyin for "${text[i]}" in "${text}". Add it to EXTRA in tools/pinyin.mjs.`);

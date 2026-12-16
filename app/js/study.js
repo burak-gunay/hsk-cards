@@ -74,6 +74,8 @@ function session(view, words, lastId) {
   const exampleHint = word.zh ? reveal('Example', () => example(word)) : null;
 
   if (front === 'hanzi') { face.append(grid(word.w)); hints.append(pinyinHint, soundHint, ...(exampleHint ? [exampleHint] : [])); }
+  if (front === 'both') { face.append(grid(word.w), pinyin()); hints.append(soundHint, ...(exampleHint ? [exampleHint] : [])); }
+  if (front === 'pinyin') { face.append(h('p.pinyin.prompt', null, word.p)); hints.append(soundHint, reveal('Characters', () => grid(word.w))); }
   if (front === 'english') { face.append(h('p.meaning.prompt', null, word.en)); hints.append(pinyinHint, soundHint); }
   if (front === 'sound') { face.append(h('div.listen', null, soundButton(word), h('p', null, 'What word is this?'))); hints.append(pinyinHint, reveal('Characters', () => grid(word.w))); sayWord(word); }
 

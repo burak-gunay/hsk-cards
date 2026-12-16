@@ -18,14 +18,14 @@ export function reveal(label, content) {
   return button;
 }
 
-// The Chinese sentence first; its pinyin and English each stay covered until tapped.
-export function example(word) {
+// The Chinese sentence first; its pinyin and English stay covered until tapped, unless `open`.
+export function example(word, open = false) {
   const at = word.zh.indexOf(word.w);
   const sentence = h('p.sentence', { lang: 'zh-Hans' },
     ...(at < 0 ? [word.zh] : [word.zh.slice(0, at), h('mark', null, word.w), word.zh.slice(at + word.w.length)]));
   return h('div.example', null,
     h('div.example-row', null, sentence, h('button.sound.small', { type: 'button', 'aria-label': 'Play sentence', onclick: () => say(word.zh) }, speaker())),
-    h('div.hints', null,
+    open ? [h('p.pinyin', null, word.zp), h('p', null, word.tr)] : h('div.hints', null,
       reveal('Pinyin', () => h('p.reveal.pinyin', null, word.zp)),
       reveal('English', () => h('p.reveal', null, word.tr))));
 }

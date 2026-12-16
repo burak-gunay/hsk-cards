@@ -1,0 +1,502 @@
+# word | English meaning | example sentence | translation | (optional) what to speak aloud
+# See hsk2.txt for how to mark words and sentences with a less common reading.
+阿姨|aunt, auntie (any woman of your mother's age)|阿姨，您好！|Hello, auntie!
+矮|short (not tall)|我比哥哥矮。|I'm shorter than my older brother.
+爱人|husband or wife, spouse|我爱人是老师。|My spouse is a teacher.
+安静|quiet|图书馆里很安静。|It's very quiet in the library.
+安全|safe|这个城市很安全。|This city is very safe.
+把|particle that puts the object before the verb; measure word for things with a handle|请把门关上。|Please close the door.
+班级|class (in school)|我们班级有三十个人。|There are thirty people in our class.
+搬|to move, to carry (something heavy)|请帮我搬一下桌子。|Please help me move the table.
+搬家|to move house|我们下个月搬家。|We're moving house next month.
+办|to do, to handle|这件事不好办。|This matter isn't easy to handle.
+办法|way, method, solution|我有一个好办法。|I have a good solution.
+办公室|office|经理在办公室里。|The manager is in the office.
+半天|half a day; a long while|我等了半天，他还没来。|I waited a long while and he still hasn't come.
+帮助|to help|谢谢你帮助我。|Thank you for helping me.
+饱|full (after eating)|我吃饱了。|I'm full.
+报纸|newspaper|爷爷每天看报纸。|Grandpa reads the newspaper every day.
+北|north|从这里往北走。|Go north from here.
+北方|the north, northern part|北方的冬天很冷。|Winter in the north is very cold.
+被|by (marks the passive)|我的蛋糕被弟弟吃了。|My cake was eaten by my younger brother.
+比较|fairly, rather; to compare|今天比较冷。|It's rather cold today.
+比如|for example, such as|我喜欢吃水果，比如苹果和香蕉。|I like fruit, such as apples and bananas.
+比赛|match, competition; to compete|我们看了一场足球比赛。|We watched a soccer match.
+笔记|notes|上课时要写笔记。|You should take notes in class.
+笔记本|notebook; laptop|我买了一个新笔记本。|I bought a new notebook.
+必须|must, have to|你必须在八点以前到。|You must arrive before eight.
+变|to change, to become|天气变冷了。|The weather has turned cold.
+变成|to turn into, to become|水变成了冰。|The water turned into ice.
+变化|change; to change|这个城市的变化很大。|This city has changed a lot.
+遍|time (from beginning to end)|请再说一遍。|Please say it one more time.
+表演|to perform, to act|她今天晚上表演跳舞。|She is performing a dance this evening.
+别的|other, something else|你还要别的吗？|Would you like anything else?
+别人|other people, someone else|不要看别人的手机。|Don't look at other people's phones.
+宾馆|hotel, guesthouse|我们住在车站附近的宾馆。|We're staying at a hotel near the station.
+冰|ice|请给我一杯水，不要冰。|A glass of water please, no ice.
+冰激凌|ice cream|孩子们都爱吃冰激凌。|Children all love ice cream.
+冰箱|fridge, refrigerator|牛奶在冰箱里。|The milk is in the fridge.
+病人|patient, sick person|医生在给病人看病。|The doctor is seeing a patient.
+不但|not only|她不但聪明，而且很努力。|She is not only smart but also hard-working.
+不见|to be gone, to be missing; to not see|我的手机不见了。|My phone is missing.
+不久|not long, soon|他来北京不久。|He hasn't been in Beijing long.
+不同|different|这两个词的意思不同。|These two words have different meanings.
+不行|not okay, won't do; no good|今天不行，明天可以吗？|Today won't work. Is tomorrow okay?
+不用|no need to|不用谢！|No need to thank me!
+才|only then, not until; only, just|他十点才起床。|He didn't get up until ten.
+菜单|menu|请给我看一下菜单。|Please show me the menu.
+参加|to take part in, to attend|我想参加学校的比赛。|I want to take part in the school competition.
+草|grass|羊在吃草。|The sheep are eating grass.
+草地|lawn, grassland|孩子们在草地上玩儿。|The children are playing on the grass.
+层|floor, layer (measure word)|我家在第五层。|My home is on the fifth floor.
+查|to check, to look up|我用手机查词典。|I look words up in a dictionary on my phone.
+差|poor, bad; to lack, to be short of|现在差五分八点。|It's five minutes to eight.|差五分
+差不多|almost, about the same|我们俩差不多高。|The two of us are about the same height.
+尝|to taste, to try (food)|你尝一下这个菜。|Try this dish.
+常|often|我常去那个公园。|I often go to that park.
+常常|often, frequently|他常常迟到。|He is often late.
+常见|common, often seen|这个问题很常见。|This problem is very common.
+常用|commonly used|这些是常用的汉字。|These are commonly used characters.
+衬衫|shirt|他穿着白衬衫。|He is wearing a white shirt.
+成绩|grade, result, score|她的考试成绩很好。|Her exam results are very good.
+城市|city|你住在哪个城市？|Which city do you live in?
+迟到|to be late|对不起，我迟到了。|Sorry, I'm late.
+出发|to set off, to depart|我们明天早上六点出发。|We set off at six tomorrow morning.
+出生|to be born|我出生在英国。|I was born in the UK.
+出院|to leave the hospital|奶奶明天出院。|Grandma is leaving the hospital tomorrow.
+初中|junior high school|我女儿在上初中。|My daughter is in junior high school.
+除了|except for; besides|除了他，大家都来了。|Everyone came except him.
+船|boat, ship|我们坐船去吧。|Let's go by boat.
+春天|spring|春天来了，花都开了。|Spring is here and the flowers have all bloomed.
+词典|dictionary|我有一本汉语词典。|I have a Chinese dictionary.
+聪明|smart, clever|这个孩子真聪明。|This child is really clever.
+打扫|to clean, to sweep|我每周打扫一次房间。|I clean my room once a week.
+打算|to plan, to intend; plan|你周末打算做什么？|What do you plan to do at the weekend?
+大概|probably, roughly|他大概三十岁。|He's about thirty years old.
+大人|adult, grown-up|大人和孩子都可以参加。|Both adults and children can take part.
+大小|size|这件衬衫大小很合适。|This shirt is just the right size.
+大熊猫|giant panda|大熊猫喜欢睡觉。|Giant pandas like to sleep.
+大衣|overcoat, coat|外面很冷，穿上大衣吧。|It's cold outside. Put your coat on.
+带|to bring, to take along|你带雨伞了吗？|Did you bring an umbrella?
+担心|to worry|别担心，没事的。|Don't worry, it's fine.
+蛋糕|cake|妈妈做了一个生日蛋糕。|Mom made a birthday cake.
+当然|of course|我当然记得你。|Of course I remember you.
+到处|everywhere|公园里到处都是花。|There are flowers everywhere in the park.
+得 dé|to get, to obtain|他考试得{dé}了一百分。|He got one hundred on the exam.|得了
+得到|to get, to receive|她得到了一个好机会。|She got a good opportunity.
+得分|to score; score|他比赛得分最高。|His score was the highest in the match.
+的话|if (at the end of a clause)|有时间的话，来我家玩儿吧。|If you have time, come over to my place.
+得 děi|must, have to|我得{děi}走了。|I have to go now.|我得走了
+灯|lamp, light|请把灯关上。|Please turn off the light.
+地|ground, floor; land|书掉{diào}在地{dì}上了。|The book fell on the floor.|地上
+地点|place, location|考试的地点在三楼。|The exam is being held on the third floor.
+地方|place|这个地方很有名。|This place is very famous.
+地图|map|我在看北京地图。|I'm looking at a map of Beijing.
+电|electricity; battery power|我的手机没电了。|My phone is out of battery.
+电梯|elevator, lift|我们坐电梯上去吧。|Let's take the elevator up.
+电子书|e-book|我喜欢看电子书。|I like reading e-books.
+丢|to lose, to misplace|我的钱包丢了。|I lost my wallet.
+东|east|车站在学校东边。|The station is east of the school.
+东北|northeast|东北的冬天常常下雪。|It often snows in the northeast in winter.
+东方|the East, Asia; east|她很喜欢东方文化。|She really likes Eastern culture.
+东南|southeast|这个城市在中国东南。|This city is in southeast China.
+冬天|winter|我不喜欢冬天。|I don't like winter.
+懂得|to understand, to know how to|他很懂得关心别人。|He really knows how to care for others.
+动物|animal|你最喜欢什么动物？|What is your favorite animal?
+动物园|zoo|我们去动物园看大熊猫。|We're going to the zoo to see the giant pandas.
+短|short (not long)|她的头发很短。|Her hair is very short.
+短裤|shorts|夏天我常穿短裤。|I often wear shorts in summer.
+段|section, period, paragraph (measure word)|请读一下这段话。|Please read this paragraph.
+锻炼|to exercise, to work out|他每天锻炼身体。|He exercises every day.
+对话|to have a dialogue, to talk with|老师在用汉语跟学生对话。|The teacher is talking with the students in Chinese.
+饿|hungry|我饿了，我们去吃饭吧。|I'm hungry. Let's go and eat.
+而且|and also, moreover|这件衣服好看，而且不贵。|This is good-looking, and it's not expensive either.
+耳朵|ear|兔{tù}子的耳朵很长。|Rabbits have long ears.
+耳机|earphones, headphones|他戴{dài}着耳机听音乐。|He's listening to music with headphones on.
+发|to send, to issue|我给你发邮件。|I'll send you an email.
+发烧|to have a fever|孩子发烧了，要去医院。|The child has a fever and needs to go to the hospital.
+发生|to happen, to occur|发生了什么事？|What happened?
+发现|to discover, to find, to notice|我发现他没来上课。|I noticed he didn't come to class.
+发展|to develop|这个城市发展得很快。|This city is developing quickly.
+方便|convenient|坐地铁很方便。|Taking the subway is very convenient.
+方便面|instant noodles|我晚上吃了方便面。|I had instant noodles in the evening.
+方法|method, way|这个学习方法很好。|This study method is very good.
+方向|direction|你走错方向了。|You're going in the wrong direction.
+房子|house|他们买了一个大房子。|They bought a big house.
+放|to put, to place; to let go|把书放在桌子上吧。|Put the book on the table.
+放假|to have a holiday, to have time off|我们下周放假。|We're on holiday next week.
+放心|to not worry, to feel at ease|放心吧，我会照顾他的。|Don't worry, I'll look after him.
+放学|to finish school for the day|你们几点放学？|What time do you finish school?
+分开|to separate, to part|请把红的和绿的分开。|Please separate the red ones from the green ones.
+风|wind|今天风很大。|It's very windy today.
+封|measure word for letters and emails|我收到了一封信。|I received a letter.
+夫妻|husband and wife, married couple|他们是夫妻。|They are husband and wife.
+服务|to serve; service|这家饭馆的服务很好。|The service at this restaurant is very good.
+附近|nearby, in the vicinity|附近有银行吗？|Is there a bank nearby?
+复习|to review, to revise|明天考试，我得{děi}复习一下。|The exam is tomorrow, so I have to review.
+该|should, ought to; to be someone's turn|太晚了，我该回家了。|It's late. I should go home.
+干净|clean|房间打扫得很干净。|The room has been cleaned very well.
+感到|to feel|听到这个新闻，我感到很高兴。|I felt very happy to hear this news.
+感冒|cold, flu; to catch a cold|我感冒了，头很疼。|I've caught a cold and my head hurts.
+感兴趣|to be interested|我对中国历史很感兴趣。|I'm very interested in Chinese history.
+干|to do, to work|你在干{gàn}什么？|What are you doing?|干什么
+刚|just, only a moment ago|我刚到家。|I've just got home.
+刚才|a moment ago, just now|刚才谁来了？|Who was here just now?
+刚刚|just now, a moment ago|电影刚刚开始。|The movie has just started.
+高铁|high-speed train|坐高铁又快又舒服。|The high-speed train is fast and comfortable.
+根据|according to, based on|根据天气变化穿衣服。|Dress according to changes in the weather.
+更|even more, more|今天比昨天更热。|Today is even hotter than yesterday.
+工作日|working day, weekday|工作日的地铁里人很多。|The subway is crowded on weekdays.
+公斤|kilogram|我买了两公斤苹果。|I bought two kilograms of apples.
+公园|park|爷爷在公园里走路。|Grandpa is walking in the park.
+故事|story|妈妈每天晚上给我讲故事。|Mom tells me a story every night.
+刮|to blow (of the wind)|外面刮大风了。|There's a strong wind blowing outside.
+关|to close; to turn off|离开时请关灯。|Please turn off the light when you leave.
+关机|to turn off a phone or device|他的手机关机了。|His phone is switched off.
+关系|relationship, connection|我们的关系很好。|We have a very good relationship.
+关心|to care about, to be concerned for|老师很关心学生。|The teacher cares a lot about the students.
+关于|about, regarding|这是一本关于中国文化的书。|This is a book about Chinese culture.
+关注|to follow, to pay attention to|很多人关注这个新闻。|Many people are following this news.
+国家|country, nation|你去过{guo}哪些国家？|Which countries have you been to?
+过节|to celebrate a festival|我们一家人一起过节。|Our whole family celebrates the festival together.
+过去|the past|过去这里没有地铁。|In the past there was no subway here.
+海|sea|我想去海边玩儿。|I want to go to the seaside.
+害怕|to be afraid, to be scared|我害怕狗。|I'm afraid of dogs.
+好多|a lot of, many|商场里有好多人。|There are a lot of people in the mall.
+好久|a long time|好久不见！|Long time no see!
+好像|to seem, as if|他好像不太高兴。|He doesn't seem very happy.
+号码|number (phone, room, size)|你的手机号码是多少？|What is your cell phone number?
+合适|suitable, fitting|这条裙子很合适。|This skirt fits well.
+河|river|这条河很长。|This river is very long.
+黑板|blackboard|老师在黑板上写字。|The teacher is writing on the blackboard.
+红绿灯|traffic light|前面有一个红绿灯。|There's a traffic light up ahead.
+后来|later, afterwards (in the past)|后来我们成了好朋友。|Later we became good friends.
+后年|the year after next|他后年大学毕业{bìyè}。|He graduates from university the year after next.
+后天|the day after tomorrow|后天是星期六。|The day after tomorrow is Saturday.
+护照|passport|请给我看一下您的护照。|Please show me your passport.
+花园|garden|奶奶在花园里种{zhòng}花。|Grandma is planting flowers in the garden.
+画家|painter, artist|他是一位有名的画家。|He is a famous painter.
+欢迎|to welcome|欢迎来我家！|Welcome to my home!
+还|to return, to give back|我明天把书还{huán}给你。|I'll return the book to you tomorrow.|还书
+环境|environment, surroundings|这里的环境很安静。|The surroundings here are very quiet.
+换|to change, to exchange|我想换一件大的。|I'd like to change it for a bigger one.
+黄色|yellow|她穿着黄色的裙子。|She is wearing a yellow skirt.
+回答|to answer, to reply|请回答我的问题。|Please answer my question.
+会|meeting|经理下午有一个会。|The manager has a meeting this afternoon.|开会
+会议|meeting, conference|会议几点开始？|What time does the meeting start?
+或|or (written form)|你可以坐地铁或公交车。|You can take the subway or a bus.
+或者|or (in statements)|周六或者周日都可以。|Either Saturday or Sunday is fine.
+几乎|almost, nearly|我几乎每天都喝咖啡。|I drink coffee almost every day.
+机会|opportunity, chance|这是一个好机会。|This is a good opportunity.
+鸡|chicken|爷爷养了几只鸡。|Grandpa keeps a few chickens.
+极|extremely|这里的风景{fēngjǐng}美极了！|The scenery here is extremely beautiful!
+急|urgent; anxious, in a hurry|别急，还有时间。|Don't rush, there's still time.
+记|to remember, to write down|我记不住他的名字。|I can't remember his name.
+季|season (short form)|一年有四季。|There are four seasons in a year.
+季节|season|你最喜欢哪个季节？|Which season do you like best?
+加|to add, to plus|一{yī}加一{yī}是二。|One plus one is two.
+假期|holiday, vacation|假期你去哪儿了？|Where did you go for the holidays?
+坚持|to keep at it, to persist|学汉语要坚持。|You have to keep at it to learn Chinese.
+检查|to check, to examine|写完作业要检查一下。|Check your homework when you've finished it.
+检票|to check tickets|请在这里检票。|Please have your ticket checked here.
+简单|simple, easy|这个题很简单。|This question is very easy.
+见面|to meet, to see each other|我们明天在哪儿见面？|Where shall we meet tomorrow?
+健康|healthy|多运动对身体健康很好。|Exercising more is good for your health.
+讲|to speak, to tell, to explain|老师讲得很清楚。|The teacher explains very clearly.
+角|jiao (a tenth of a yuan)|这支{zhī}铅笔八角钱。|This pencil costs eight jiao.
+脚|foot|我走了一天，脚很疼。|I walked all day and my feet hurt.
+接|to pick up; to answer (a phone)|我去机场接朋友。|I'm going to the airport to pick up a friend.
+街|street|街上有很多商店。|There are many shops on the street.
+节|measure word for classes; festival|我上午有三节课。|I have three classes this morning.
+节目|show, program|这个节目很有意思。|This show is very interesting.
+节日|festival, holiday|春节是中国最重要的节日。|Spring Festival is China's most important festival.
+结婚|to get married|他们去年结婚了。|They got married last year.
+结束|to end, to finish|比赛几点结束？|What time does the match end?
+姐妹|sisters|她们是姐妹。|They are sisters.
+解决|to solve, to resolve|这个问题已经解决了。|This problem has already been solved.
+借|to borrow; to lend|我可以借你的词典吗？|May I borrow your dictionary?
+斤|half a kilogram, jin|苹果多少钱一斤？|How much are the apples per jin?
+经过|to pass by, to go through; process|我每天都经过那个公园。|I pass by that park every day.
+经理|manager|他是我们公司的经理。|He is the manager of our company.
+久|long (time)|你等了多久？|How long did you wait?
+酒|alcohol, wine, liquor|他开车，不能喝酒。|He's driving, so he can't drink alcohol.
+旧|old, used (of things)|这个手机太旧了。|This phone is too old.
+句|measure word for sentences|这句话是什么意思？|What does this sentence mean?
+句子|sentence|请用这个词写一个句子。|Please write a sentence with this word.
+决定|to decide; decision|我决定去中国留学。|I've decided to study in China.
+卡|card|我的卡丢了。|I lost my card.
+开花|to bloom, to blossom|春天，公园里的树都开花了。|In spring, the trees in the park all bloom.
+开会|to have a meeting|经理正在开会。|The manager is in a meeting.
+开机|to turn on a phone or device|我的电脑不能开机了。|My computer won't turn on.
+开心|happy, joyful|孩子们玩得很开心。|The children had a great time.
+看来|it seems, it looks like|看来今天不会下雨。|It looks like it won't rain today.
+可|but (short form)|我想去，可没有时间。|I want to go, but I don't have time.
+可爱|cute, lovely|这只小猫真可爱！|This kitten is so cute!
+可是|but, however|我想买，可是没带钱。|I want to buy it, but I didn't bring any money.
+渴|thirsty|我渴了，想喝水。|I'm thirsty and want some water.
+刻|quarter of an hour|现在三点一刻。|It's a quarter past three.
+客人|guest, customer|家里来了很多客人。|We have many guests at home.
+课本|textbook|请打开课本。|Please open your textbooks.
+课文|text, lesson (in a textbook)|请大家读一下课文。|Everyone, please read the text.
+空调|air conditioner|太热了，开空调吧。|It's too hot. Turn on the air conditioner.
+哭|to cry|孩子为什么哭了？|Why is the child crying?
+筷子|chopsticks|你会用筷子吗？|Can you use chopsticks?
+矿泉水|mineral water|我要一瓶矿泉水。|I'd like a bottle of mineral water.
+来自|to come from|她来自北京。|She comes from Beijing.
+蓝|blue|今天的天很蓝。|The sky is very blue today.
+老|old; prefix for familiar names|这棵{kē}树很老了。|This tree is very old.
+老人|elderly person|请给老人让座{zuò}。|Please give up your seat for the elderly.
+离开|to leave, to depart|他已经离开公司了。|He has already left the company.
+礼物|gift, present|这是给你的生日礼物。|This is a birthday present for you.
+历史|history|中国有很长的历史。|China has a long history.
+脸|face|她的脸红了。|Her face turned red.
+练|to practice, to train|我每天练一个小时汉字。|I practice characters for an hour every day.
+练习|to practice; exercise|我想找人练习说汉语。|I want to find someone to practice speaking Chinese with.
+凉快|pleasantly cool|秋天很凉快。|Autumn is nice and cool.
+辆|measure word for vehicles|他买了一辆新车。|He bought a new car.
+聊|to chat, to talk about|你们在聊什么？|What are you chatting about?
+聊天儿|to chat|奶奶喜欢跟邻居聊天儿。|Grandma likes chatting with the neighbors.
+了解|to understand, to find out about|我想多了解中国文化。|I want to learn more about Chinese culture.
+邻居|neighbor|我的邻居很热情。|My neighbor is very friendly.
+留学|to study abroad|她在北京留学。|She is studying abroad in Beijing.
+留学生|international student|我们学校有很多留学生。|Our school has many international students.
+楼梯|stairs, staircase|电梯坏了，我们走楼梯吧。|The elevator is broken. Let's take the stairs.
+路边|roadside|路边有一辆出租车。|There is a taxi by the roadside.
+路口|intersection, crossing|到了前面的路口往左走。|Turn left at the intersection ahead.
+马|horse|你会骑马吗？|Can you ride a horse?
+马路|road, street|过马路要小心。|Be careful when crossing the road.
+马上|right away, immediately|我马上到。|I'll be there right away.
+满意|satisfied|经理对我的工作很满意。|The manager is very satisfied with my work.
+毛|mao (a tenth of a yuan, spoken)|这个本子五毛钱。|This notebook costs five mao.
+米|meter|他身高一米八。|He is 1.8 meters tall.
+面前|in front of, before (someone)|他站在我面前。|He is standing in front of me.
+名单|name list|名单上没有我的名字。|My name isn't on the list.
+名人|famous person, celebrity|他是一个名人。|He is a celebrity.
+明白|to understand; clear|我明白你的意思了。|I understand what you mean now.
+男人|man|那个男人是谁？|Who is that man?
+男生|boy, male student|我们班有十个男生。|There are ten boys in our class.
+南|south|一直往南走。|Keep going south.
+南方|the south, southern part|南方的夏天非常热。|Summer in the south is extremely hot.
+难|difficult, hard|汉字难不{bu}难？|Are Chinese characters hard?
+难过|sad|听到这件事，我很难过。|I was very sad to hear about this.
+难看|ugly, unattractive|这双鞋太难看了。|This pair of shoes is so ugly.
+难题|difficult problem|这是一个难题。|This is a difficult problem.
+难听|unpleasant to hear|他唱歌很难听。|His singing is awful.
+年级|grade, year (in school)|我儿子上三年级。|My son is in third grade.
+年轻|young|你妈妈看起来很年轻。|Your mom looks very young.
+牛|cow, cattle|牛在草地上吃草。|The cows are eating grass in the field.
+努力|hard-working; to work hard|他学习很努力。|He studies very hard.
+女人|woman|那个女人是我的老师。|That woman is my teacher.
+女生|girl, female student|这个女生汉语说得很好。|This girl speaks Chinese very well.
+爬|to climb; to crawl|我们周末去爬山。|We're going hiking up a mountain this weekend.
+怕|to be afraid of, to fear|我怕迟到。|I'm afraid of being late.
+拍照|to take a photo|这里不能拍照。|You can't take photos here.
+盘子|plate, dish|请把盘子洗干净。|Please wash the plates clean.
+胖|fat, plump|我最近胖了。|I've put on weight recently.
+啤酒|beer|他喝了两瓶啤酒。|He drank two bottles of beer.
+平时|usually, ordinarily|你平时几点睡觉？|What time do you usually go to bed?
+瓶子|bottle|瓶子里有水吗？|Is there water in the bottle?
+其实|actually, in fact|其实我不喜欢喝咖啡。|Actually, I don't like coffee.
+其他|other, the rest|其他人都回家了。|The others have all gone home.
+奇怪|strange, odd|这个声音很奇怪。|This sound is very strange.
+骑|to ride (a bike or horse)|我骑自行车上班。|I ride a bike to work.
+起|to rise, to get up|我今天起得很早。|I got up very early today.
+起飞|to take off (of a plane)|飞机马上就要起飞了。|The plane is about to take off.
+汽车|car, automobile|爸爸买了一辆新汽车。|Dad bought a new car.
+铅笔|pencil|请用铅笔写。|Please write in pencil.
+前年|the year before last|我前年去过{guo}中国。|I went to China the year before last.
+前天|the day before yesterday|他前天就走了。|He left the day before yesterday.
+清楚|clear; to be clear about|我看不清楚黑板上的字。|I can't see the words on the blackboard clearly.
+请假|to ask for time off|我今天要请假去医院。|I need to take time off today to go to the hospital.
+请客|to treat someone (to a meal)|今天我请客！|It's my treat today!
+秋天|autumn, fall|秋天的天气最舒服。|Autumn weather is the most comfortable.
+球场|sports ground, court|他们在球场打篮球。|They are playing basketball on the court.
+裙子|skirt, dress|这条裙子很漂亮。|This skirt is very pretty.
+然后|then, after that|我们先吃饭，然后去看电影。|We'll eat first, then go to a movie.
+热情|warm, enthusiastic, friendly|这里的人很热情。|The people here are very friendly.
+认得|to recognize, to know|我不认得这个字。|I don't recognize this character.
+认为|to think, to believe|我认为他说得对。|I think what he says is right.
+认真|serious, careful, conscientious|她工作很认真。|She is very conscientious in her work.
+容易|easy|这次考试很容易。|This exam was very easy.
+如果|if|如果下雨，我们就不去了。|If it rains, we won't go.
+伞|umbrella|外面下雨，带上伞吧。|It's raining outside. Take an umbrella.
+扫|to sweep; to scan (a code)|请扫这里付{fù}钱。|Please scan here to pay.
+沙发|sofa, couch|小猫在沙发上睡觉。|The kitten is sleeping on the sofa.
+山|mountain, hill|这座{zuò}山很高。|This mountain is very high.
+上衣|top, jacket|你的上衣真好看。|Your top is really nice.
+勺子|spoon|请给我一个勺子。|Please give me a spoon.
+身边|at one's side|他身边有很多朋友。|He has many friends around him.
+身高|height (of a person)|你身高多少？|How tall are you?
+生活|life; to live|我很喜欢这里的生活。|I really like life here.
+生气|angry; to get angry|别生气了。|Don't be angry.
+声|sound, voice; tone|请小声说话。|Please speak quietly.
+声音|sound, voice|她的声音很好听。|Her voice is lovely.
+世界|world|我想去世界各地{gèdì}旅游。|I want to travel all over the world.
+市|city (in names), municipality|他住在北京市。|He lives in Beijing.
+试|to try, to try on|我可以试一下这件衣服吗？|May I try this on?
+室|room (in compounds)|我住在三层二室。|I live on the third floor, room two.
+收|to receive, to collect, to put away|这里收信用卡吗？|Do you take credit cards here?
+收到|to receive (something sent)|我收到你的邮件了。|I got your email.
+受|to receive, to be subjected to|他很受学生欢迎。|He is very popular with students.
+受到|to receive, to be given|她受到了老师的影响。|She was influenced by her teacher.
+瘦|thin, slim|你最近瘦了。|You've lost weight recently.
+叔叔|uncle (father's younger brother), man of your father's age|叔叔给我买了一个礼物。|My uncle bought me a present.
+树|tree|我家门前有一棵{kē}树。|There is a tree in front of my home.
+数学|mathematics, math|我的数学成绩不太好。|My math grades aren't very good.
+刷|to brush; to swipe (a card)|我可以刷卡吗？|Can I pay by card?
+双|pair (measure word)|我买了一双鞋。|I bought a pair of shoes.
+水平|level, standard|他的汉语水平很高。|His Chinese level is very high.
+司机|driver|那个司机开车很小心。|That driver drives very carefully.
+四季|the four seasons|这里四季都有花。|There are flowers here in all four seasons.
+太阳|sun|太阳出来了。|The sun has come out.
+糖|sugar; candy|咖啡里要加糖吗？|Do you want sugar in your coffee?
+特别|especially, very; special|我特别喜欢这个地方。|I especially like this place.
+提高|to improve, to raise|我想提高汉语水平。|I want to improve my Chinese.
+体育|sports, physical education|他喜欢看体育节目。|He likes watching sports programs.
+体育馆|gym, indoor stadium|我们在体育馆打球。|We play ball in the gym.
+甜|sweet|这个西瓜很甜。|This watermelon is very sweet.
+跳|to jump|小猫跳到了桌子上。|The kitten jumped onto the table.
+听说|to hear that, to be told|听说你要结婚了？|I hear you're getting married?
+挺|quite, rather|这个房间挺大的。|This room is quite big.
+同事|colleague, coworker|我和同事一起吃午饭。|I have lunch with my colleagues.
+同意|to agree|我同意你说的。|I agree with what you said.
+头发|hair (on the head)|她的头发又黑又长。|Her hair is long and black.
+突然|sudden, suddenly|突然下雨了。|It suddenly started to rain.
+图书馆|library|我常去图书馆学习。|I often go to the library to study.
+腿|leg|他跑步以后腿很疼。|His legs hurt after running.
+外地|other parts of the country|他去外地工作了。|He has gone to another part of the country to work.
+外卖|takeout, food delivery|今天晚上我们点外卖吧。|Let's order takeout tonight.
+外语|foreign language|你会说几种外语？|How many foreign languages can you speak?
+完成|to complete, to finish|我已经完成作业了。|I've already finished my homework.
+晚点|to be delayed, to run late|飞机晚点了。|The plane is delayed.
+晚会|evening party|你参加新年晚会吗？|Are you going to the New Year party?
+碗|bowl|我吃了两碗米饭。|I ate two bowls of rice.
+网球|tennis|我们周末一起打网球吧。|Let's play tennis together this weekend.
+网站|website|这个网站很有用。|This website is very useful.
+忘记|to forget|别忘记带护照。|Don't forget to bring your passport.
+卫生间|bathroom, restroom|卫生间在二楼。|The restroom is on the second floor.
+为|for (someone)|我为你准备了晚饭。|I've prepared dinner for you.|为你
+为了|in order to, for the sake of|为了健康，他每天跑步。|He runs every day for his health.
+文化|culture|我对中国文化很感兴趣。|I'm very interested in Chinese culture.
+屋子|room|屋子里没有人。|There is nobody in the room.
+西|west|太阳从西边下去了。|The sun went down in the west.
+西北|northwest|他的家在中国西北。|His home is in northwest China.
+西方|the West; west|很多西方人也喝茶。|Many Westerners drink tea too.
+西瓜|watermelon|夏天我最爱吃西瓜。|Watermelon is my favorite in summer.
+西南|southwest|西南的菜很好吃。|The food of the southwest is delicious.
+习惯|habit; to be used to|我习惯早睡早起。|I'm used to going to bed early and getting up early.
+洗衣机|washing machine|我家的洗衣机坏了。|Our washing machine is broken.
+洗澡|to take a bath or shower|我睡觉前洗澡。|I take a shower before bed.
+喜爱|to love, to be fond of|孩子们都喜爱这个故事。|The children all love this story.
+夏天|summer|夏天我们去海边。|We go to the seaside in summer.
+先|first|你先走，我等一会儿。|You go first. I'll wait a little while.
+相信|to believe, to trust|我相信你。|I believe you.
+香蕉|banana|我早上吃了一个香蕉。|I ate a banana this morning.
+箱子|box, suitcase|这个箱子很重{zhòng}。|This suitcase is very heavy.
+向|toward, to|请向右看。|Please look to the right.
+相机|camera|我用相机拍照。|I take photos with a camera.
+像|to look like, to resemble|他很像他爸爸。|He looks a lot like his dad.
+小区|residential area, housing complex|我们小区有一个小花园。|There is a small garden in our housing complex.
+小心|careful; to be careful|路上小心！|Take care on the way!
+校园|campus, school grounds|校园里有很多树。|There are many trees on campus.
+校长|headteacher, school principal|校长在开会。|The principal is in a meeting.
+鞋|shoe|请把鞋放在门口。|Please leave your shoes by the door.
+心里|in one's heart, in one's mind|我心里很高兴。|I feel very happy inside.
+新年|New Year|新年快乐！|Happy New Year!
+新闻|news|爸爸每天晚上看新闻。|Dad watches the news every evening.
+新鲜|fresh|这些水果很新鲜。|This fruit is very fresh.
+信|letter; to believe|我给奶奶写了一封信。|I wrote a letter to Grandma.
+信用卡|credit card|我忘带信用卡了。|I forgot to bring my credit card.
+行|okay, all right; capable|这样做行吗？|Is it okay to do it this way?
+行李|luggage, baggage|你的行李多不{bu}多？|Do you have a lot of luggage?
+兴趣|interest|她对画画儿有兴趣。|She is interested in painting.
+休假|to be on vacation, to take leave|他这个星期休假。|He is on vacation this week.
+需要|to need; need|你需要帮忙吗？|Do you need help?
+选|to choose, to pick; to elect|你选哪一个？|Which one do you choose?
+选择|to choose, to select|你可以自己选择。|You can choose for yourself.
+学期|term, semester|这个学期我有五门课。|I have five courses this semester.
+牙|tooth|我牙疼。|I have a toothache.
+牙刷|toothbrush|我要买一个新牙刷。|I need to buy a new toothbrush.
+羊|sheep, goat|山上有很多羊。|There are many sheep on the hill.
+养|to raise, to keep (an animal)|我家养了一只狗。|My family keeps a dog.
+要求|to ask, to demand; requirement|老师要求我们每天练习。|The teacher asks us to practice every day.
+页|page|请看第十页。|Please look at page ten.
+一般|generally, usually; ordinary|我一般七点起床。|I usually get up at seven.
+一边|at the same time, while|他一边吃饭一边看手机。|He looks at his phone while eating.
+一定|definitely, certainly|我一定会来。|I'll definitely come.
+一共|altogether, in total|一共多少钱？|How much is it altogether?
+一块儿|together (spoken)|我们一块儿走吧。|Let's go together.
+一样|the same, alike|我们的手机一样。|Our phones are the same.
+一直|always, all along; straight ahead|雨一直下到晚上。|It kept raining until the evening.
+以后|after, later, in the future|下课以后我去图书馆。|After class I'm going to the library.
+以前|before, in the past|我以前不喜欢喝茶。|I didn't use to like tea.
+以上|above, over, more than|十八岁以上的人可以参加。|People over eighteen can take part.
+以外|besides, apart from; outside|除了汉语以外，他还会说英语{Yīngyǔ}。|Besides Chinese, he can also speak English.
+以为|to think (mistakenly), to assume|我以为今天是星期五。|I thought today was Friday.
+以下|below, under, less than|六岁以下的孩子不要票。|Children under six don't need a ticket.
+音乐|music|我喜欢一边走路一边听音乐。|I like listening to music while walking.
+银行|bank|银行几点开门？|What time does the bank open?
+银行卡|bank card|我的银行卡不见了。|My bank card is missing.
+饮料|drink, beverage|你想喝什么饮料？|What drink would you like?
+应该|should, ought to|你应该多休息。|You should rest more.
+影响|to affect, to influence; influence|别影响别人学习。|Don't disturb other people's studying.
+用|to use|我可以用一下你的笔吗？|May I use your pen for a moment?
+邮件|email, mail|我每天要看很多邮件。|I have to read many emails every day.
+邮箱|mailbox, email inbox|请告诉我你的邮箱。|Please tell me your email address.
+游客|tourist, visitor|这里每天有很多游客。|There are many tourists here every day.
+游戏|game|别玩儿游戏了，去睡觉。|Stop playing games and go to sleep.
+有关|to be related to, about|这本书跟历史有关。|This book is about history.
+有名|famous|这个饭馆很有名。|This restaurant is very famous.
+有用|useful|你的办法很有用。|Your method is very useful.
+又|again; both ... and|他又迟到了。|He's late again.
+羽毛球|badminton|我们去打羽毛球吧。|Let's go and play badminton.
+雨衣|raincoat|下雨了，穿上雨衣吧。|It's raining. Put on your raincoat.
+语言|language|他会说三种语言。|He can speak three languages.
+遇到|to run into, to come across|我在路上遇到了老师。|I ran into my teacher on the way.
+遇见|to meet by chance|我昨天遇见了一个老朋友。|I met an old friend by chance yesterday.
+园|garden, park (in compounds)|这个动物园很大。|This zoo is very big.
+员|suffix for a person in a job or role|她是一名服务员。|She is a waitress.
+愿意|to be willing|你愿意帮我吗？|Are you willing to help me?
+月亮|moon|今天晚上的月亮真圆{yuán}。|The moon is really round tonight.
+越|the more ... (the more)|雨越下越大。|The rain is getting heavier and heavier.
+运动会|sports meet, sports day|学校下周开运动会。|The school is holding a sports day next week.
+运动员|athlete|他是一名足球运动员。|He is a soccer player.
+咱们|we, us (including you)|咱们走吧！|Let's go!
+脏|dirty|你的手太脏了。|Your hands are too dirty.
+怎么办|what to do|我的护照丢了，怎么办？|I lost my passport. What should I do?
+怎样|how|怎样才能学好汉语？|How can I learn Chinese well?
+站|to stand|他站在门口等我。|He is standing at the door waiting for me.
+张|measure word for flat things; to open|请给我一张纸。|Please give me a sheet of paper.
+长|to grow; head, chief|孩子长{zhǎng}得真快。|Children grow really fast.|长大
+着急|anxious, worried|别着急，慢慢说。|Don't worry, take your time and tell me.
+照|to take (a photo); to shine on; to look in (a mirror)|我们照张相吧。|Let's take a photo.
+照顾|to look after, to take care of|我在家照顾孩子。|I'm at home looking after the children.
+照片|photo, picture|这张照片是谁的？|Whose photo is this?
+照相|to take a photo|请帮我们照相，好吗？|Could you take a photo of us, please?
+直到|until|他直到十二点才睡觉。|He didn't go to sleep until twelve.
+只|only, just|我只{zhǐ}有一个孩子。|I have only one child.|只去
+只能|can only, have no choice but to|没有车，我们只能走路。|There's no bus, so we can only walk.
+只是|just, merely; but|我只是有点儿累。|I'm just a bit tired.
+只要|as long as|只要努力，就能学好。|As long as you work hard, you can learn it well.
+只有|only (if)|只有他知道这件事。|Only he knows about this.
+纸|paper|这张纸上写着什么？|What is written on this piece of paper?
+中|middle, center; in, among|他是三个孩子中最高的。|He is the tallest of the three children.
+中间|middle, between|我坐在他们中间。|I'm sitting between them.
+终于|finally, at last|我终于完成了！|I've finally finished!
+种|kind, type (measure word)|你喜欢哪种水果？|Which kind of fruit do you like?
+重要|important|这次考试很重要。|This exam is very important.
+周末|weekend|周末我想在家休息。|I want to rest at home this weekend.
+主要|main, mainly|我来这里主要是为了学习。|I came here mainly to study.
+住院|to be in the hospital|爷爷生病住院了。|Grandpa is ill and in the hospital.
+注意|to pay attention to, to watch out for|过马路时要注意安全。|Watch out for your safety when crossing the road.
+子|suffix used in many nouns|这把椅子很旧。|This chair is very old.|椅子
+自行车|bicycle, bike|我的自行车坏了。|My bike is broken.
+字典|dictionary (of characters)|这个字我要查字典。|I need to look this character up in a dictionary.
+总|always (short form)|他上课总迟到。|He is always late for class.
+总是|always|她总是很开心。|She is always happy.
+嘴|mouth|请张开嘴。|Please open your mouth.
+最好|had better, it would be best to|你最好早点儿休息。|You'd better rest early.
+最后|last, finally|最后一个问题很难。|The last question is very hard.
+最近|recently, lately|你最近忙吗？|Have you been busy lately?
+作业|homework|你作业写完了吗？|Have you finished your homework?
+做客|to be a guest, to visit|欢迎来我家做客！|You're welcome to come and visit my home!
