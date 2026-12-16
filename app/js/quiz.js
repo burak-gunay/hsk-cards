@@ -1,5 +1,6 @@
 import { h, zh, show as render } from './dom.js';
-import { state } from './store.js';
+import { state, change } from './store.js';
+import { shuffle, remaining, answer, nextRound } from './loop.js';
 import { checkPinyin, checkMeaning, checkHanzi, typeable, wrongChoices, threeDifferent } from './answers.js';
 import { grid, soundButton, sayWord } from './parts.js';
 
@@ -15,15 +16,6 @@ const KINDS = [
 ];
 let everyWord = false;
 
-const shuffle = (list) => {
-  const a = [...list];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-};
-
 export function home(view, words) {
   const studied = words.filter((w) => state.cards[w.id]);
   const enough = studied.length >= LENGTH;
@@ -31,18 +23,19 @@ export function home(view, words) {
   const choice = (label, value) => h('button', { type: 'button', 'aria-pressed': String((pool === words) === value), disabled: !value && !enough,
     onclick: () => { everyWord = value; home(view, words); } }, label);
   render(view,
-    h('header.top', null, h('h1', null, 'Quiz'), h('p', null, 'Ten quick questions. Quizzes are practice and don\'t change your review schedule.')),
+    h('header.top', null, h('h1', null, 'Quiz'), h('p', null, 'Quizzes are practice and don\'t change your review schedule.')),
+    h('section.loop', null, h('h2', null, 'All my words, on loop'),
+      h('p', null, studied.length ? loopNote(studied) : 'Every word you have studied, round after round. Study a few words first.'),
+      h('button.primary', { type: 'button', disabled: !studied.length, onclick: () => runLoop(view, words) }, remaining(studied, state.loop).length < studied.length ? 'Continue' : 'Start')),
+    h('h2', null, 'Ten questions'),
     h('div.segments', { role: 'group', 'aria-label': 'Words to quiz' },
       choice(enough ? `Studied (${studied.length})` : 'Studied (needs 10)', false), choice(`All (${words.length})`, true)),
     h('ul.list', null, KINDS.map((k) => h('li', null,
       h('button.row', { type: 'button', onclick: () => run(view, words, pool, k) }, h('strong', null, k.name), h('span', null, k.note))))));
 }
 
-function run(view, words, pool, kind) {
-  const usable = kind.id === 'type-meaning' ? pool.filter(typeable) : pool;
-  const questions = shuffle(usable).slice(0, LENGTH);
-  const results = [];
-
+// Shows one question. `answered` runs once the answer is in (again if a typed answer is overruled), `next` when moving on.
+function question(view, words, kind, word, { count, side = '', nextLabel, answered, next }) {
   const distractors = (word) => {
     const ok = wrongChoices(word, words).filter((w) => !(kind.id === 'listen' && w.p === word.p));
     // Wrong answers of the same type and length are harder to rule out.
@@ -50,75 +43,111 @@ function run(view, words, pool, kind) {
     return threeDifferent(close);
   };
 
+  const typing = kind.id.startsWith('type');
+  const prompt = kind.id === 'type-hanzi' ? h('div.listen.prompted', null, h('p.meaning.prompt', null, word.en), soundButton(word))
+    : kind.id === 'hanzi' ? h('p.meaning.prompt', null, word.en)
+    : kind.id === 'listen' ? h('div.listen', null, soundButton(word))
+    : kind.id === 'meaning-pinyin' ? [grid(word.w), h('div.said', null, h('p.pinyin.big', null, word.p), soundButton(word))] : grid(word.w);
+  const below = h('div.below');
+  const section = h('section.card', null, h('div.face', null, prompt));
+
+  const done = (right, note) => {
+    answered(right);
+    const go = h('button.primary', { type: 'button', onclick: next }, typeof nextLabel === 'function' ? nextLabel() : nextLabel);
+    const verdict = h(`div.verdict.${right ? 'right' : 'wrong'}`, { role: 'status' },
+      h('strong', null, right ? 'Correct' : 'Not quite'),
+      note ? h('p', null, note) : null,
+      h('p', null, zh(word.w), ` ${word.p}`), h('p', null, word.en));
+    const override = typing && !right
+      ? h('button.text', { type: 'button', onclick: () => { answered(true); next(); } }, 'I was right') : null;
+    below.append(verdict, go, ...(override ? [override] : []));
+    go.focus({ preventScroll: true });
+    go.scrollIntoView({ block: 'nearest' });
+  };
+
+  if (typing) {
+    const input = h('input', { type: 'text', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', enterkeyhint: 'done',
+      'aria-label': kind.name, placeholder: { 'type-pinyin': 'Pinyin', 'type-hanzi': 'Chinese characters' }[kind.id] ?? 'English meaning',
+      lang: kind.id === 'type-hanzi' ? 'zh-Hans' : 'en',
+      // With a Chinese keyboard, Enter first picks a character. That press must not submit the answer.
+      onkeydown: (e) => { if (e.key === 'Enter' && (e.isComposing || e.keyCode === 229)) e.preventDefault(); } });
+    const tip = h('p.note', { role: 'status', hidden: true }, 'Switch to your Chinese keyboard and type the characters.');
+    const submit = h('button.primary', { type: 'submit' }, 'Check');
+    const form = h('form.answer', { onsubmit: (e) => {
+      e.preventDefault();
+      if (!input.value.trim() || input.readOnly) return;
+      const typed = kind.id === 'type-hanzi' ? checkHanzi(word, input.value, words) : null;
+      if (typed === 'empty') { tip.hidden = false; return; }
+      tip.remove();
+      input.readOnly = true;
+      submit.remove();
+      if (kind.id === 'type-pinyin') {
+        const r = checkPinyin(word, input.value);
+        done(r === 'right', r === 'tones' ? 'Right sounds, but check the tones.' : null);
+      } else if (typed) {
+        done(typed !== 'wrong', typed.w ? `${typed.w} works too. This card was:` : null);
+      } else done(checkMeaning(word, input.value));
+    } }, input, tip, submit);
+    below.append(form);
+    paint();
+    input.focus();
+  } else {
+    const english = kind.id.startsWith('meaning');
+    const options = shuffle([word, ...distractors(word)]);
+    const buttons = options.map((o) => h('button.option', { type: 'button', onclick: () => {
+      buttons.forEach((b, n) => { b.disabled = true; if (options[n] === word) b.classList.add('right'); });
+      if (o !== word) buttons[options.indexOf(o)].classList.add('wrong');
+      done(o === word);
+    } }, english ? o.en : zh(o.w)));
+    below.append(h(`div.options${english ? '' : '.hanzi'}`, null, buttons));
+    paint();
+    if (kind.id === 'listen') sayWord(word);
+  }
+
+  function paint() {
+    render(view,
+      h('header.bar-top', null, h('button.text', { type: 'button', onclick: () => home(view, words) }, 'Close'), h('span.left', null, count), h('span.left.side', null, side)),
+      section, below);
+  }
+}
+
+const loopNote = (studied) => {
+  const left = remaining(studied, state.loop).length;
+  return left === studied.length ? `${left} ${left === 1 ? 'word' : 'words'}. See characters and pinyin, choose the English. Missed words come back.`
+    : `Round ${state.loop.round}: ${studied.length - left} of ${studied.length} words done.`;
+};
+
+function runLoop(view, words) {
+  const mine = () => words.filter((w) => state.cards[w.id]);
+  let queue = [];
+
+  function ask(lastId) {
+    const studied = mine();
+    if (!studied.length) { home(view, words); return; }
+    if (!queue.length) queue = shuffle(remaining(studied, state.loop));
+    if (!queue.length) change((s) => { const r = nextRound(studied, s.loop, lastId); queue = r.queue; s.loop = r.loop; });
+    const word = queue[0];
+    question(view, words, KINDS[0], word, {
+      count: `${studied.length - remaining(studied, state.loop).length + 1} of ${studied.length}`, side: `Round ${state.loop.round}`,
+      nextLabel: () => (remaining(mine(), state.loop).length ? 'Next' : `Start round ${state.loop.round + 1}`),
+      answered: (right) => change((s) => { const r = answer(queue, s.loop, right); queue = r.queue; s.loop = r.loop; }),
+      next: () => ask(word.id),
+    });
+  }
+  ask();
+}
+
+function run(view, words, pool, kind) {
+  const usable = kind.id === 'type-meaning' ? pool.filter(typeable) : pool;
+  const questions = shuffle(usable).slice(0, LENGTH);
+  const results = [];
+
   function ask(i) {
     if (i === questions.length) { finish(); return; }
-    const word = questions[i];
-    const typing = kind.id.startsWith('type');
-    const prompt = kind.id === 'type-hanzi' ? h('div.listen.prompted', null, h('p.meaning.prompt', null, word.en), soundButton(word))
-      : kind.id === 'hanzi' ? h('p.meaning.prompt', null, word.en)
-      : kind.id === 'listen' ? h('div.listen', null, soundButton(word))
-      : kind.id === 'meaning-pinyin' ? [grid(word.w), h('div.said', null, h('p.pinyin.big', null, word.p), soundButton(word))] : grid(word.w);
-    const below = h('div.below');
-    const section = h('section.card', null, h('div.face', null, prompt));
-
-    const done = (right, note) => {
-      results[i] = right;
-      const next = h('button.primary', { type: 'button', onclick: () => ask(i + 1) }, i + 1 === questions.length ? 'See results' : 'Next');
-      const verdict = h(`div.verdict.${right ? 'right' : 'wrong'}`, { role: 'status' },
-        h('strong', null, right ? 'Correct' : 'Not quite'),
-        note ? h('p', null, note) : null,
-        h('p', null, zh(word.w), ` ${word.p}`), h('p', null, word.en));
-      const override = typing && !right
-        ? h('button.text', { type: 'button', onclick: () => { results[i] = true; ask(i + 1); } }, 'I was right') : null;
-      below.append(verdict, next, ...(override ? [override] : []));
-      next.focus({ preventScroll: true });
-      next.scrollIntoView({ block: 'nearest' });
-    };
-
-    if (typing) {
-      const input = h('input', { type: 'text', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', enterkeyhint: 'done',
-        'aria-label': kind.name, placeholder: { 'type-pinyin': 'Pinyin', 'type-hanzi': 'Chinese characters' }[kind.id] ?? 'English meaning',
-        lang: kind.id === 'type-hanzi' ? 'zh-Hans' : 'en',
-        // With a Chinese keyboard, Enter first picks a character. That press must not submit the answer.
-        onkeydown: (e) => { if (e.key === 'Enter' && (e.isComposing || e.keyCode === 229)) e.preventDefault(); } });
-      const tip = h('p.note', { role: 'status', hidden: true }, 'Switch to your Chinese keyboard and type the characters.');
-      const submit = h('button.primary', { type: 'submit' }, 'Check');
-      const form = h('form.answer', { onsubmit: (e) => {
-        e.preventDefault();
-        if (!input.value.trim() || input.readOnly) return;
-        const typed = kind.id === 'type-hanzi' ? checkHanzi(word, input.value, words) : null;
-        if (typed === 'empty') { tip.hidden = false; return; }
-        tip.remove();
-        input.readOnly = true;
-        submit.remove();
-        if (kind.id === 'type-pinyin') {
-          const r = checkPinyin(word, input.value);
-          done(r === 'right', r === 'tones' ? 'Right sounds, but check the tones.' : null);
-        } else if (typed) {
-          done(typed !== 'wrong', typed.w ? `${typed.w} works too. This card was:` : null);
-        } else done(checkMeaning(word, input.value));
-      } }, input, tip, submit);
-      below.append(form);
-      paint();
-      input.focus();
-    } else {
-      const english = kind.id.startsWith('meaning');
-      const options = shuffle([word, ...distractors(word)]);
-      const buttons = options.map((o) => h('button.option', { type: 'button', onclick: () => {
-        buttons.forEach((b, n) => { b.disabled = true; if (options[n] === word) b.classList.add('right'); });
-        if (o !== word) buttons[options.indexOf(o)].classList.add('wrong');
-        done(o === word);
-      } }, english ? o.en : zh(o.w)));
-      below.append(h(`div.options${english ? '' : '.hanzi'}`, null, buttons));
-      paint();
-      if (kind.id === 'listen') sayWord(word);
-    }
-
-    function paint() {
-      render(view,
-        h('header.bar-top', null, h('button.text', { type: 'button', onclick: () => home(view, words) }, 'Close'), h('span.left', null, `${i + 1} of ${questions.length}`), h('span')),
-        section, below);
-    }
+    question(view, words, kind, questions[i], {
+      count: `${i + 1} of ${questions.length}`, nextLabel: i + 1 === questions.length ? 'See results' : 'Next',
+      answered: (right) => { results[i] = right; }, next: () => ask(i + 1),
+    });
   }
 
   function finish() {

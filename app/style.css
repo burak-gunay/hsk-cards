@@ -33,7 +33,7 @@ button:disabled { cursor: default; }
 h1 { font-size: 1.9rem; line-height: 1.15; letter-spacing: -.02em; }
 h2 { font-size: 1.05rem; }
 .top { display: grid; gap: 6px; }
-.top p, .note, .today p { color: var(--soft); }
+.top p, .note, .today p, .loop p { color: var(--soft); }
 
 .primary, .secondary { width: 100%; min-height: 54px; padding: 0 20px; font-weight: 620; }
 .primary { background: var(--green); color: var(--on-green); }
@@ -43,7 +43,7 @@ h2 { font-size: 1.05rem; }
 .danger { color: var(--red); }
 
 .tip { border: 1.5px solid var(--green); border-radius: 14px; padding: 14px 16px; display: grid; gap: 4px; }
-.today { background: var(--sheet); border: 1px solid var(--line); border-radius: 18px; padding: 22px 20px 20px; display: grid; gap: 18px; }
+.today, .loop { background: var(--sheet); border: 1px solid var(--line); border-radius: 18px; padding: 22px 20px 20px; display: grid; gap: 18px; }
 .counts { display: grid; grid-template-columns: 1fr 1fr; }
 .counts dt { color: var(--soft); }
 .counts dd { font-size: 3.2rem; font-weight: 300; line-height: 1.1; font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
@@ -60,6 +60,7 @@ h2 { font-size: 1.05rem; }
 .day { width: min(46vw, 15rem); height: 10px; border-radius: 5px; background: var(--line); overflow: hidden; }
 .day span { display: block; height: 100%; border-radius: 5px; background: var(--green); }
 .kind { text-align: center; color: var(--soft); font-weight: 560; margin-bottom: -8px; }
+.side { padding-right: 8px; }
 .left { color: var(--soft); font-size: .92rem; font-variant-numeric: tabular-nums; }
 .card { flex: 1; display: flex; flex-direction: column; gap: 24px; padding-top: min(9vh, 72px); }
 .face { display: grid; gap: 12px; justify-items: center; text-align: center; }

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { schedule, plan, nextWord, dayKey, dayStart, group, stepsLeft } from '../app/js/srs.js';
 import { checkPinyin, checkMeaning, checkHanzi, overlaps, wrongChoices, threeDifferent } from '../app/js/answers.js';
+import { newLoop, remaining, answer, nextRound, shuffle } from '../app/js/loop.js';
 import { stampedWorker } from '../tools/stamp.mjs';
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
@@ -190,6 +191,28 @@ test('a wrong choice in a quiz is never another meaning of the same characters',
   assert.equal(threeDifferent(twins).length, 2);
   const can = all.find((w) => w.w === '会' && w.en.startsWith('can'));
   assert.ok(!wrongChoices(can, all).some((c) => c.w === '会议'));
+});
+
+test('loop practice asks every studied word each round, and missed words come back', () => {
+  const studied = deck.slice(0, 12);
+  let loop = newLoop(), queue = shuffle(studied), last;
+  for (let round = 1; round <= 3; round++) {
+    assert.equal(loop.round, round);
+    const missed = queue[0].id;
+    const asked = [];
+    while (queue.length) {
+      const id = queue[0].id;
+      assert.notEqual(id, last);
+      asked.push(id); last = id;
+      ({ queue, loop } = answer(queue, loop, !(id === missed && asked.length === 1)));
+    }
+    assert.equal(new Set(asked).size, 12);
+    assert.equal(asked.length, 13);
+    assert.equal(asked.lastIndexOf(missed), 4);
+    assert.equal(remaining(studied, loop).length, 0);
+    assert.deepEqual(remaining(deck.slice(0, 13), loop), [deck[12]]);
+    ({ queue, loop } = nextRound(studied, loop, last));
+  }
 });
 
 test('merging a backup keeps the newest result per word', async () => {
