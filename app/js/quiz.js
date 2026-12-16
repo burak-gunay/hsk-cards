@@ -5,7 +5,8 @@ import { grid, soundButton, sayWord } from './parts.js';
 
 const LENGTH = 10;
 const KINDS = [
-  { id: 'meaning', name: 'Pick the meaning', note: 'See characters, choose the English' },
+  { id: 'meaning-pinyin', name: 'Pick the meaning', note: 'See characters and pinyin, choose the English' },
+  { id: 'meaning', name: 'Pick the meaning, no pinyin', note: 'See only characters, choose the English' },
   { id: 'hanzi', name: 'Pick the characters', note: 'See English, choose the Chinese' },
   { id: 'listen', name: 'Listen and pick', note: 'Hear a word, choose the characters' },
   { id: 'type-pinyin', name: 'Type the pinyin', note: 'Tones are optional: ni hao, ni3 hao3 or nǐ hǎo' },
@@ -55,7 +56,8 @@ function run(view, words, pool, kind) {
     const typing = kind.id.startsWith('type');
     const prompt = kind.id === 'type-hanzi' ? h('div.listen.prompted', null, h('p.meaning.prompt', null, word.en), soundButton(word))
       : kind.id === 'hanzi' ? h('p.meaning.prompt', null, word.en)
-      : kind.id === 'listen' ? h('div.listen', null, soundButton(word)) : grid(word.w);
+      : kind.id === 'listen' ? h('div.listen', null, soundButton(word))
+      : kind.id === 'meaning-pinyin' ? [grid(word.w), h('div.said', null, h('p.pinyin.big', null, word.p), soundButton(word))] : grid(word.w);
     const below = h('div.below');
     const section = h('section.card', null, h('div.face', null, prompt));
 
@@ -100,7 +102,7 @@ function run(view, words, pool, kind) {
       paint();
       input.focus();
     } else {
-      const english = kind.id === 'meaning';
+      const english = kind.id.startsWith('meaning');
       const options = shuffle([word, ...distractors(word)]);
       const buttons = options.map((o) => h('button.option', { type: 'button', onclick: () => {
         buttons.forEach((b, n) => { b.disabled = true; if (options[n] === word) b.classList.add('right'); });

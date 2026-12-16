@@ -18,6 +18,8 @@ html { background: var(--paper); -webkit-text-size-adjust: 100%; }
 body { color: var(--ink); min-height: 100dvh; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 [lang|="zh"] { font-family: var(--zh); }
 button, input, select { font: inherit; color: inherit; }
+/* Keep whatever is scrolled to clear of the tab bar. */
+html { scroll-padding-bottom: calc(env(safe-area-inset-bottom) + 72px); }
 button { cursor: pointer; border: 0; background: none; border-radius: 12px; min-height: 44px; }
 button:disabled { cursor: default; }
 :focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
