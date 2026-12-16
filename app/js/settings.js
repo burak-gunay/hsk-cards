@@ -1,4 +1,4 @@
-import { h, toast } from './dom.js';
+import { h, toast, show as render } from './dom.js';
 import { state, save, reset, backup, merge } from './store.js';
 import { dayKey } from './srs.js';
 import { say } from './parts.js';
@@ -28,7 +28,7 @@ export function home(view, levels, reload) {
     }
   } });
 
-  view.replaceChildren(
+  render(view,
     h('header.top', null, h('h1', null, 'Settings')),
     h('section.group', null,
       h('h2', null, 'Study'),

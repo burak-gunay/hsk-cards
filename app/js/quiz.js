@@ -1,4 +1,4 @@
-import { h, zh } from './dom.js';
+import { h, zh, show as render } from './dom.js';
 import { state } from './store.js';
 import { checkPinyin, checkMeaning, typeable, overlaps } from './answers.js';
 import { grid, soundButton, sayWord } from './parts.js';
@@ -28,7 +28,7 @@ export function home(view, words) {
   const pool = everyWord || !enough ? words : studied;
   const choice = (label, value) => h('button', { type: 'button', 'aria-pressed': String((pool === words) === value), disabled: !value && !enough,
     onclick: () => { everyWord = value; home(view, words); } }, label);
-  view.replaceChildren(
+  render(view,
     h('header.top', null, h('h1', null, 'Quiz'), h('p', null, 'Ten quick questions. Quizzes are practice and don\'t change your review schedule.')),
     h('div.segments', { role: 'group', 'aria-label': 'Words to quiz' },
       choice(enough ? `Studied (${studied.length})` : 'Studied (needs 10)', false), choice(`All (${words.length})`, true)),
@@ -102,7 +102,7 @@ function run(view, words, pool, kind) {
     }
 
     function paint() {
-      view.replaceChildren(
+      render(view,
         h('header.bar-top', null, h('button.text', { type: 'button', onclick: () => home(view, words) }, 'Close'), h('span.left', null, `${i + 1} of ${questions.length}`), h('span')),
         section, below);
     }
@@ -110,7 +110,7 @@ function run(view, words, pool, kind) {
 
   function finish() {
     const missed = questions.filter((_, i) => !results[i]);
-    view.replaceChildren(
+    render(view,
       h('header.top', null, h('h1', null, `${questions.length - missed.length} of ${questions.length} correct`)),
       missed.length ? h('section', null, h('h2', null, 'Words to look at again'),
         h('ul.missed', null, missed.map((w) => h('li', null, zh(w.w, 'strong'), h('span', null, h('em', null, w.p), ` ${w.en}`))))) : null,

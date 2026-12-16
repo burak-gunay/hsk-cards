@@ -1,4 +1,4 @@
-import { h } from './dom.js';
+import { h, show as render } from './dom.js';
 import { state, save } from './store.js';
 import * as study from './study.js';
 import * as quiz from './quiz.js';
@@ -56,7 +56,7 @@ try {
   navigator.storage?.persist?.();
 } catch (e) {
   console.error(e);
-  view.replaceChildren(h('section.today', null, h('h2', null, "The word list didn't load"), h('p', null, 'Check your connection, then try again.'),
+  render(view, h('section.today', null, h('h2', null, "The word list didn't load"), h('p', null, 'Check your connection, then try again.'),
     h('button.primary', { type: 'button', onclick: () => location.reload() }, 'Try again')));
 }
 

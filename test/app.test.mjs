@@ -35,27 +35,27 @@ test('every level matches the official list, with unique ids and full content', 
 });
 
 test('a new word is learned in two steps, then spaced out', () => {
-  let c = schedule(undefined, 'good', noon);
+  let c = schedule(undefined, true, noon);
   assert.equal(c.state, 'learning');
-  c = schedule(c, 'good', c.due);
+  c = schedule(c, true, c.due);
   assert.deepEqual([c.state, c.ivl], ['review', 1]);
   const seen = [c.ivl];
-  for (let i = 0; i < 4; i++) { c = schedule(c, 'good', c.due); seen.push(c.ivl); }
+  for (let i = 0; i < 4; i++) { c = schedule(c, true, c.due); seen.push(c.ivl); }
   assert.deepEqual(seen, [1, 3, 8, 20, 50]);
 });
 
-test('harder grades never wait longer than easier ones', () => {
+test('forgetting always brings a word back sooner than remembering', () => {
   for (const ivl of [1, 2, 5, 30, 200]) {
     const c = { state: 'review', ivl, ease: 1.3, lapses: 0, due: noon, last: noon - DAY };
-    const due = ['again', 'hard', 'good', 'easy'].map((g) => schedule(c, g, noon).due);
-    assert.deepEqual(due, [...due].sort((a, b) => a - b));
+    assert.ok(schedule(c, false, noon).due < schedule(c, true, noon).due);
+    assert.ok(schedule(c, true, noon).ivl > ivl);
   }
 });
 
 test('a forgotten word comes back soon and keeps part of its interval', () => {
-  const c = schedule({ state: 'review', ivl: 30, ease: 2.5, lapses: 0, due: noon, last: noon }, 'again', noon);
+  const c = schedule({ state: 'review', ivl: 30, ease: 2.5, lapses: 0, due: noon, last: noon }, false, noon);
   assert.deepEqual([c.state, c.lapses, c.due - noon], ['learning', 1, 600_000]);
-  assert.equal(schedule(c, 'good', c.due).ivl, 9);
+  assert.equal(schedule(c, true, c.due).ivl, 9);
 });
 
 test('the study day rolls over at 4am', () => {
@@ -71,7 +71,7 @@ test('a full first day ends, and respects the new word limit', () => {
     const w = nextWord(plan(deck.map((x) => ({ ...x, order: 0 })), cards, 10 - fresh, now), cards, now, last);
     if (!w) break;
     if (!cards[w.id]) fresh++;
-    cards[w.id] = schedule(cards[w.id], 'good', now);
+    cards[w.id] = schedule(cards[w.id], true, now);
     last = w.id; now += 5000;
     assert.ok(++turns < 100);
   }
@@ -82,7 +82,7 @@ test('words marked as known leave the schedule, and unmarking restores them', as
   globalThis.localStorage = { getItem: () => null, setItem() {} };
   const { state, toggleKnown, merge } = await import('../app/js/store.js');
   const [a, b] = deck;
-  const before = schedule(schedule(undefined, 'good', noon), 'good', noon);
+  const before = schedule(schedule(undefined, true, noon), true, noon);
   state.cards = { [a.id]: before };
   toggleKnown(a.id); toggleKnown(b.id);
   assert.equal(group(state.cards[a.id]), 'known');

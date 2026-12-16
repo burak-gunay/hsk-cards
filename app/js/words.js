@@ -1,4 +1,4 @@
-import { h, zh, toast } from './dom.js';
+import { h, zh, toast, show as render } from './dom.js';
 import { state, toggleKnown } from './store.js';
 import { group } from './srs.js';
 import { example, reveal, soundButton } from './parts.js';
@@ -52,7 +52,7 @@ export function home(view, words) {
     apply();
   } }, label));
 
-  view.replaceChildren(
+  render(view,
     h('header.top', null, h('h1', null, 'Words'), h('p', null, 'Tick the words you already know and they won\'t come up in Study. Untick one to bring it back.')),
     h('input.search', { type: 'search', placeholder: 'Chinese, pinyin or English', 'aria-label': 'Search words', oninput: (e) => { query = plain(e.target.value.trim()); apply(); }, autocapitalize: 'off', autocorrect: 'off' }),
     h('div.segments.four', { role: 'group', 'aria-label': 'Show' }, filters),

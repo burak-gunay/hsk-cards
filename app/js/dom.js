@@ -12,6 +12,9 @@ export function h(tag, props, ...children) {
   return el;
 }
 
+// Swaps the screen's content, skipping pieces that don't apply.
+export const show = (el, ...children) => el.replaceChildren(...children.filter(Boolean));
+
 export const zh = (text, tag = 'span') => h(tag, { lang: 'zh-Hans' }, text);
 
 let timer;

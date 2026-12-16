@@ -1,9 +1,8 @@
-import { h, toast } from './dom.js';
+import { h, toast, show as render } from './dom.js';
 import { state, save, toggleKnown } from './store.js';
-import { GRADES, schedule, waitLabel, plan, nextWord, dayKey, group } from './srs.js';
+import { schedule, nextLabel, plan, nextWord, dayKey, group } from './srs.js';
 import { grid, reveal, example, soundButton, sayWord } from './parts.js';
 
-const LABELS = { again: 'Again', hard: 'Hard', good: 'Good', easy: 'Easy' };
 let undo = null;
 let keys = {};
 
@@ -30,7 +29,7 @@ export function home(view, words) {
   for (const w of words) n[group(state.cards[w.id])]++;
   const parts = [['learned', `${n.learned} learned`], ['known', `${n.known} marked as known`], ['learning', `${n.learning} learning`], ['new', `${n.new} not started`]];
   const begin = h('button.primary', { type: 'button', onclick: () => session(view, words) }, 'Start');
-  view.replaceChildren(
+  render(view,
     h('header.top', null, h('h1', null, 'Today')),
     installTip(),
     total
@@ -103,19 +102,20 @@ function session(view, words, lastId) {
       h('p.meaning', null, word.en),
       h('p.pos', null, word.pos),
       ...(open ? [open] : []));
-    const buttons = GRADES.map((g) => h(`button.grade.${g}`, { type: 'button', onclick: () => grade(g) },
-      h('span', null, LABELS[g]), h('small', null, waitLabel(schedule(card, g, now), now))));
-    below.replaceChildren(h('div.grades', { role: 'group', 'aria-label': 'How well did you know it?' }, buttons), knowIt());
-    keys = { ...keys, ' ': () => grade('good'), Enter: () => grade('good') };
-    GRADES.forEach((g, i) => { keys[String(i + 1)] = () => grade(g); });
+    const choice = (kind, label, gotIt) => h(`button.grade.${kind}`, { type: 'button', onclick: () => grade(gotIt) },
+      h('span', null, label), h('small', null, nextLabel(schedule(card, gotIt, now))));
+    below.replaceChildren(
+      h('div.grades', { role: 'group', 'aria-label': 'Did you know it?' }, choice('missed', "Didn't know it", false), choice('got', 'Got it', true)),
+      knowIt());
+    keys = { ...keys, ' ': () => grade(true), Enter: () => grade(true), 1: () => grade(false), 2: () => grade(true) };
   }
 
-  function grade(g) {
+  function grade(gotIt) {
     const now = Date.now();
     const key = dayKey(now);
     remember();
     const t = today();
-    state.cards[word.id] = schedule(card, g, now);
+    state.cards[word.id] = schedule(card, gotIt, now);
     state.log[key] = { fresh: t.fresh + (card ? 0 : 1), total: t.total + 1 };
     if (!save()) toast("Couldn't save your progress. This device may be out of storage.");
     session(view, words, word.id);
@@ -131,7 +131,7 @@ function session(view, words, lastId) {
   };
 
   keys = { ' ': answer, Enter: answer, s: () => sayWord(word), p: () => pinyinHint.isConnected && pinyinHint.click(), e: () => exampleHint?.isConnected && exampleHint.click(), u: goBack, k: claim };
-  view.replaceChildren(
+  render(view,
     h('header.bar-top', null,
       h('button.text', { type: 'button', onclick: () => home(view, words) }, 'Close'),
       h('span.left', null, `${left} left${card ? '' : ', new word'}`),

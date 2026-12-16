@@ -87,12 +87,11 @@ mark { background: var(--mark); color: inherit; border-radius: 4px; padding: 0 2
 
 .below { display: grid; gap: 10px; }
 .below:has(.grades) { position: sticky; bottom: calc(env(safe-area-inset-bottom) + 52px); background: var(--paper); padding: 10px 0 12px; }
-.grades { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.grades { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .grade { background: var(--sheet); border: 1.5px solid var(--line); min-height: 64px; display: grid; align-content: center; font-weight: 620; }
 .grade small { color: var(--soft); font-weight: 400; font-size: .8rem; }
-.grade.again { color: var(--red); } .grade.hard { color: var(--amber); }
-.grade.good { background: var(--green); border-color: var(--green); color: var(--on-green); } .grade.good small { color: inherit; opacity: .85; }
-.grade.easy { color: var(--green); }
+.grade.missed { color: var(--red); border-color: var(--red); }
+.grade.got { background: var(--green); border-color: var(--green); color: var(--on-green); } .grade.got small { color: inherit; opacity: .9; }
 
 .segments { display: grid; grid-template-columns: 1fr 1fr; border: 1.5px solid var(--green); border-radius: 12px; overflow: hidden; }
 .segments button { border-radius: 0; color: var(--green); font-weight: 560; padding: 0 6px; }

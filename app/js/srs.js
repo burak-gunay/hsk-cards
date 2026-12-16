@@ -2,8 +2,6 @@
 const MIN = 60_000;
 const ROLLOVER_HOURS = 4; // a study day runs from 4am to 4am
 
-export const GRADES = ['again', 'hard', 'good', 'easy'];
-
 export function dayStart(now) {
   const d = new Date(now);
   if (d.getHours() < ROLLOVER_HOURS) d.setDate(d.getDate() - 1);
@@ -38,29 +36,28 @@ export function group(card) {
   return card.state === 'review' && card.ivl >= 21 ? 'learned' : 'learning';
 }
 
-// card is undefined for a word that has never been studied.
-export function schedule(card, grade, now) {
+// card is undefined for a word that has never been studied. `gotIt` is whether it was remembered.
+export function schedule(card, gotIt, now) {
   const c = card ?? { state: 'new', ivl: 0, ease: 2.5, lapses: 0, step: 0 };
   if (c.state !== 'review') {
+    if (!gotIt) return learn(c, now, 0, 1);
+    // A brand new word gets one more check the same day. A forgotten one goes back to its shortened interval.
     const relearning = c.ivl > 0;
-    if (grade === 'again') return learn(c, now, 0, 1);
-    if (grade === 'hard') return learn(c, now, c.step, 5);
-    if (grade === 'good') return c.step === 0 && !relearning ? learn(c, now, 1, 10) : review(c, now, relearning ? c.ivl : 1, c.ease);
-    return review(c, now, relearning ? c.ivl + 1 : 4, c.ease);
+    return c.step === 0 && !relearning ? learn(c, now, 1, 10) : review(c, now, relearning ? c.ivl : 1, c.ease);
   }
-  if (grade === 'again') {
+  if (!gotIt) {
     return learn({ ...c, lapses: c.lapses + 1, ivl: Math.max(1, Math.round(c.ivl * 0.3)), ease: Math.max(1.3, c.ease - 0.2) }, now, 0, 10);
   }
-  if (grade === 'hard') return review(c, now, Math.max(c.ivl + 1, c.ivl * 1.2), Math.max(1.3, c.ease - 0.15));
-  if (grade === 'good') return review(c, now, Math.max(c.ivl + 2, c.ivl * c.ease), c.ease);
-  return review(c, now, Math.max(c.ivl + 3, c.ivl * c.ease * 1.3), c.ease + 0.15);
+  // Words that were forgotten in the past slowly earn back their normal spacing.
+  return review(c, now, Math.max(c.ivl + 2, c.ivl * c.ease), Math.min(2.5, c.ease + 0.05));
 }
 
-export function waitLabel(card, now) {
-  if (card.state === 'learning') return `${Math.max(1, Math.round((card.due - now) / MIN))} min`;
-  if (card.ivl < 31) return card.ivl === 1 ? '1 day' : `${card.ivl} days`;
+export function nextLabel(card) {
+  if (card.state === 'learning') return card.step > 0 ? 'One more check today' : 'Shows again soon';
+  if (card.ivl === 1) return 'Next: tomorrow';
+  if (card.ivl < 31) return `Next: in ${card.ivl} days`;
   const months = Math.round(card.ivl / 30);
-  return months >= 12 ? '1 year' : months === 1 ? '1 month' : `${months} months`;
+  return months >= 12 ? 'Next: in a year' : `Next: in ${months} month${months === 1 ? '' : 's'}`;
 }
 
 // A fixed shuffle, so similar words (他 她 它) aren't taught back to back in alphabetical order.
