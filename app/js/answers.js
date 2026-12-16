@@ -59,6 +59,15 @@ export function wrongChoices(word, words) {
   return words.filter((w) => w.w !== word.w && !same.some((s) => overlaps(w, s)));
 }
 
+// The first three that all read differently, in both languages: 星期 and 周 are both "week", so only one is used.
+export function threeDifferent(words) {
+  const picked = [];
+  for (const w of words) {
+    if (picked.length < 3 && !picked.some((p) => p.en === w.en || p.w === w.w)) picked.push(w);
+  }
+  return picked;
+}
+
 const hanzi = (s) => s.normalize('NFKC').replace(/[^\p{Script=Han}]/gu, '');
 // 面条 is as good as 面条儿, but 哪 is not 哪儿.
 const withoutEr = (w) => (w.length > 2 && w.endsWith('儿') ? w.slice(0, -1) : w);

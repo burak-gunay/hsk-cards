@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { schedule, plan, nextWord, dayKey, dayStart, group, stepsLeft } from '../app/js/srs.js';
-import { checkPinyin, checkMeaning, checkHanzi, overlaps, wrongChoices } from '../app/js/answers.js';
+import { checkPinyin, checkMeaning, checkHanzi, overlaps, wrongChoices, threeDifferent } from '../app/js/answers.js';
 import { stampedWorker } from '../tools/stamp.mjs';
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
@@ -185,6 +185,9 @@ test('a wrong choice in a quiz is never another meaning of the same characters',
     assert.ok(choices.length >= 3, w.id);
     for (const s of all.filter((x) => x.w === w.w)) assert.ok(!choices.some((c) => c.w === w.w || overlaps(c, s)), w.id);
   }
+  const twins = all.filter((w) => w.en === 'week' || w.w === '会');
+  assert.equal(twins.length, 4);
+  assert.equal(threeDifferent(twins).length, 2);
   const can = all.find((w) => w.w === '会' && w.en.startsWith('can'));
   assert.ok(!wrongChoices(can, all).some((c) => c.w === '会议'));
 });

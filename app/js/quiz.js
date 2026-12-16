@@ -1,6 +1,6 @@
 import { h, zh, show as render } from './dom.js';
 import { state } from './store.js';
-import { checkPinyin, checkMeaning, checkHanzi, typeable, wrongChoices } from './answers.js';
+import { checkPinyin, checkMeaning, checkHanzi, typeable, wrongChoices, threeDifferent } from './answers.js';
 import { grid, soundButton, sayWord } from './parts.js';
 
 const LENGTH = 10;
@@ -47,7 +47,7 @@ function run(view, words, pool, kind) {
     const ok = wrongChoices(word, words).filter((w) => !(kind.id === 'listen' && w.p === word.p));
     // Wrong answers of the same type and length are harder to rule out.
     const close = shuffle(ok).sort((a, b) => Number(b.pos === word.pos) + Number(b.w.length === word.w.length) - Number(a.pos === word.pos) - Number(a.w.length === word.w.length));
-    return close.slice(0, 3);
+    return threeDifferent(close);
   };
 
   function ask(i) {
