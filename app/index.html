@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>HSK Cards</title>
+  <meta name="description" content="Flashcards for the official HSK 3.0 word list. Works offline.">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#edf2ec">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121a16">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="HSK Cards">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="view" tabindex="-1"></main>
+  <nav id="tabs" aria-label="Sections">
+    <a href="#study">Study</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#words">Words</a>
+    <a href="#settings">Settings</a>
+  </nav>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "HSK Cards",
+  "short_name": "HSK Cards",
+  "description": "Flashcards for the official HSK 3.0 word list. Works offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#edf2ec",
+  "theme_color": "#edf2ec",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

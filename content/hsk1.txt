@@ -1,0 +1,302 @@
+# word | English meaning | example sentence | translation | (optional) what to speak aloud
+# Words and pinyin come from the official syllabus; this file adds the English and examples.
+爱|to love|我爱我的家人。|I love my family.
+八|eight|我们八点去学校。|We go to school at eight.
+爸爸|dad, father|我爸爸是医生。|My dad is a doctor.
+吧|suggestion particle ("let's", "right?")|我们回家吧。|Let's go home.
+白天|daytime|他白天上班，晚上学习。|He works in the daytime and studies in the evening.
+百|hundred|这件衣服两百块钱。|This piece of clothing costs two hundred kuai.
+半|half|现在三点半。|It's half past three now.
+包子|steamed stuffed bun|我早上吃了两个包子。|I ate two steamed buns this morning.
+杯子|cup, glass|杯子里没有水。|There is no water in the cup.
+本|measure word for books|我买了三本书。|I bought three books.
+边|side|请坐这边。|Please sit on this side.
+病|illness; to be ill|他的病好了。|He has recovered from his illness.
+不|not, no|我不喝茶。|I don't drink tea.
+不客气|you're welcome|谢谢你！不客气。|Thank you! You're welcome.
+不要|don't; to not want|上课不要说话。|Don't talk in class.
+菜|dish; vegetable|妈妈做的菜很好吃。|The dishes Mom makes are delicious.
+茶|tea|请喝茶。|Please have some tea.
+唱|to sing|她喜欢唱歌。|She likes to sing.
+超市|supermarket|我去超市买水果。|I'm going to the supermarket to buy fruit.
+车|vehicle, car|他的车很漂亮。|His car is beautiful.
+吃|to eat|你想吃什么？|What do you want to eat?
+出租车|taxi|我们坐出租车去吧。|Let's go by taxi.
+穿|to wear, to put on|今天很冷，多穿点儿衣服。|It's cold today, so put on more clothes.
+打电话|to make a phone call|妈妈在打电话。|Mom is on the phone.
+大|big|他们的学校很大。|Their school is very big.
+大家|everyone|大家好！|Hello everyone!
+大学|university|我姐姐在上大学。|My older sister is at university.
+大学生|university student|我哥哥是大学生。|My older brother is a university student.
+到|to arrive|我到家了。|I've arrived home.
+的|possessive or descriptive particle|这是我的手机。|This is my cell phone.
+第|prefix for ordinal numbers ("number ...")|今天是我第一天上班。|Today is my first day at work.
+弟弟|younger brother|我弟弟六岁。|My younger brother is six years old.
+点|o'clock|现在几点？|What time is it now?
+店|shop, store|这个店的衣服很便宜。|The clothes in this shop are cheap.
+电话|telephone; phone call|你的电话是多少？|What is your phone number?
+电脑|computer|我想买新电脑。|I want to buy a new computer.
+电视|television, TV|他在家看电视。|He is watching TV at home.
+电影|movie, film|这个电影很好看。|This movie is really good.
+电影院|cinema, movie theater|我们在电影院见吧。|Let's meet at the cinema.
+东西|thing, stuff|你买了什么东西？|What things did you buy?
+都|all, both|我们都是学生。|We are all students.
+读|to read (aloud)|请读一下这个字。|Please read this character.
+读书|to read books; to study|弟弟喜欢读书。|My younger brother likes to read.
+对|correct, right|你说得对。|What you said is right.
+对不起|sorry|对不起，我来晚了。|Sorry, I'm late.
+多|many, much; more|这里的人很多。|There are a lot of people here.
+多少|how many, how much|这个多少钱？|How much is this?
+儿子|son|她儿子三岁了。|Her son is three years old.
+二|two (the number)|今天是十二月二日。|Today is the second of December.
+饭|meal; cooked rice|你吃饭了吗？|Have you eaten?
+饭店|restaurant|这个饭店的菜很好吃。|The food at this restaurant is delicious.
+房间|room|我的房间很小。|My room is very small.
+非常|very, extremely|我非常喜欢这本书。|I like this book very much.
+飞机|airplane|我坐飞机去中国。|I'm going to China by plane.
+分|minute; cent|现在八点十分。|It's ten past eight.
+分钟|minute (length of time)|请等我五分钟。|Please wait five minutes for me.
+高兴|happy, glad|认识你很高兴。|Nice to meet you.
+歌|song|这个歌很好听。|This song sounds lovely.
+哥哥|older brother|我哥哥在医院工作。|My older brother works at a hospital.
+个|general measure word|我有两个妹妹。|I have two younger sisters.
+给|to give; to, for|妈妈给我一个苹果。|Mom gives me an apple.
+公司|company|他的公司在哪儿？|Where is his company?
+工作|work, job; to work|你做什么工作？|What work do you do?
+狗|dog|我家有一只小狗。|My family has a small dog.
+贵|expensive|这个手机太贵了。|This phone is too expensive.
+国|country|你是哪国人？|What country are you from?
+还|still; also|他还在睡觉。|He is still sleeping.
+孩子|child|他们有三个孩子。|They have three children.
+汉语|Chinese language (spoken)|我在学习汉语。|I am learning Chinese.
+汉字|Chinese character|你会写汉字吗？|Can you write Chinese characters?
+好|good; well|今天天气很好。|The weather is good today.
+好吃|delicious, tasty|面条儿很好吃。|The noodles are delicious.
+好看|good-looking; good to watch or read|你的衣服真好看。|Your clothes look really nice.
+好听|pleasant to listen to|她唱歌很好听。|Her singing is lovely.
+好玩儿|fun|这里真好玩儿。|It's really fun here.
+号|day of the month; number|今天几号？|What's the date today?
+喝|to drink|你想喝茶吗？|Would you like to drink tea?
+和|and, with|我和他是同学。|He and I are classmates.
+很|very|今天很热。|It's very hot today.
+后|after; behind|下课后我去超市。|After class I'm going to the supermarket.
+回|to return, to go back|我六点回家。|I go home at six.
+会|can, to know how to; will|我会说一点儿汉语。|I can speak a little Chinese.
+火车|train|我们坐火车去吧。|Let's go by train.
+鸡蛋|egg|我早饭吃鸡蛋。|I eat eggs for breakfast.
+几|how many; a few|你家有几口人？|How many people are in your family?
+家|home, family|我家在学校后边。|My home is behind the school.
+家人|family member|我和家人一起吃晚饭。|I have dinner with my family.
+见|to see, to meet|明天见！|See you tomorrow!
+件|measure word for clothes and matters|我想买一件衣服。|I want to buy a piece of clothing.
+饺子|dumpling|我们都爱吃饺子。|We all love eating dumplings.
+叫|to be called; to call|你叫什么名字？|What's your name?
+姐姐|older sister|姐姐给我买了一本书。|My older sister bought me a book.
+今年|this year|我今年二十岁。|I am twenty years old this year.
+今天|today|今天星期几？|What day of the week is it today?
+九|nine|商店上午九点开门。|The shop opens at nine in the morning.
+觉得|to feel, to think|我觉得汉语很好玩儿。|I think Chinese is fun.
+开|to open; to turn on; to drive|请开一下门。|Please open the door.
+开车|to drive a car|爸爸开车去上班。|Dad drives to work.
+看|to look at, to watch, to read|我晚上看书。|I read in the evening.
+看病|to see a doctor|我下午去医院看病。|I'm going to the hospital to see a doctor this afternoon.
+看见|to see, to catch sight of|你看见我的猫了吗？|Have you seen my cat?
+可以|can, may|我可以坐这儿吗？|May I sit here?
+课|class, lesson|我下午没有课。|I don't have class this afternoon.
+口|measure word for family members; mouth|我家有四口人。|There are four people in my family.
+块|kuai (unit of money); piece|苹果五块钱。|The apples are five kuai.
+来|to come|你什么时候来我家？|When are you coming to my home?
+老师|teacher|我们的汉语老师很好。|Our Chinese teacher is very good.
+了|particle for completed action or change|下雨了。|It's raining now.
+冷|cold|外边很冷。|It's very cold outside.
+里|inside, in|房间里有两张桌子。|There are two tables in the room.
+两|two (of something)|我有两个孩子。|I have two children.
+零|zero|今天零下三度。|It's three degrees below zero today.
+六|six|我六点起床。|I get up at six.
+妈妈|mom, mother|妈妈在做饭。|Mom is cooking.
+吗|yes-or-no question particle|你是中国人吗？|Are you Chinese?
+买|to buy|我去商店买东西。|I'm going to the shop to buy things.
+卖|to sell|那个商店卖水果。|That shop sells fruit.
+忙|busy|你今天忙吗？|Are you busy today?
+猫|cat|那只猫在椅子下边。|That cat is under the chair.
+没关系|it's okay, never mind|对不起！没关系。|Sorry! It's okay.
+没事|it's nothing, no problem; to be free|我没事，谢谢你。|I'm fine, thank you.
+没有|to not have; did not|我没有时间。|I don't have time.
+妹妹|younger sister|我妹妹是小学生。|My younger sister is in primary school.
+们|plural suffix for people|同学们好！|Hello, classmates!
+米饭|cooked rice|我中午吃了米饭。|I ate rice at noon.
+面包|bread|早饭我想吃面包。|I want to eat bread for breakfast.
+面条儿|noodles|爸爸做的面条儿很好吃。|The noodles Dad makes are delicious.
+名字|name|这是谁的名字？|Whose name is this?
+明年|next year|我明年去中国。|I'm going to China next year.
+明天|tomorrow|明天我不上班。|I'm not working tomorrow.
+哪|which|你是哪年来中国的？|Which year did you come to China?
+哪个|which one|你喜欢哪个？|Which one do you like?
+哪里|where|你住在哪里？|Where do you live?
+哪儿|where (spoken, northern)|你去哪儿？|Where are you going?
+哪些|which ones|你想买哪些东西？|Which things do you want to buy?
+那|that|那是我的学校。|That is my school.
+那边|over there|商店在那边。|The shop is over there.
+那个|that one|那个人是谁？|Who is that person?
+那里|there|我在那里住了三年。|I lived there for three years.
+那儿|there (spoken, northern)|我的书在那儿。|My book is there.
+那些|those|那些孩子在学校里玩儿。|Those children are playing at school.
+男|male|我们的老师是男老师。|Our teacher is a man.
+男朋友|boyfriend|她男朋友在公司上班。|Her boyfriend works at a company.
+呢|particle for "and what about...?"|我很好，你呢？|I'm well, and you?
+能|can, to be able to|你明天能来吗？|Can you come tomorrow?
+你|you|你想去哪里？|Where do you want to go?
+你好|hello|你好，我叫小明。|Hello, my name is Xiaoming.
+你们|you (plural)|你们是学生吗？|Are you students?
+年|year|一年有十二个月。|There are twelve months in a year.
+您|you (polite)|您想喝点儿什么？|What would you like to drink?
+牛奶|milk|我早上喝牛奶。|I drink milk in the morning.
+女|female|那个女老师很漂亮。|That female teacher is beautiful.
+女儿|daughter|我女儿会写汉字了。|My daughter can write Chinese characters now.
+女朋友|girlfriend|他女朋友是医生。|His girlfriend is a doctor.
+女士|Ms., lady|女士，您想买什么？|What would you like to buy, ma'am?
+朋友|friend|他是我的好朋友。|He is my good friend.
+便宜|cheap, inexpensive|这里的水果很便宜。|The fruit here is cheap.
+漂亮|beautiful, pretty|你的房间真漂亮。|Your room is really beautiful.
+苹果|apple|这些苹果很好吃。|These apples are delicious.
+七|seven|一个星期有七天。|There are seven days in a week.
+起床|to get up, to get out of bed|你几点起床？|What time do you get up?
+千|thousand|这个电脑五千块钱。|This computer costs five thousand kuai.
+前|before; front|睡觉前不要看手机。|Don't look at your phone before going to sleep.
+钱|money|我没有钱了。|I have no money left.
+请|please; to invite|请坐。|Please sit down.
+请问|may I ask, excuse me|请问，超市在哪里？|Excuse me, where is the supermarket?
+去|to go|我想去中国。|I want to go to China.
+去年|last year|他去年在中国学习。|He studied in China last year.
+热|hot|水太热了。|The water is too hot.
+人|person, people|他是哪里人？|Where is he from?
+认识|to know (a person), to recognize|我不认识他。|I don't know him.
+日|day (in dates)|今天是三月八日。|Today is the eighth of March.
+三|three|我有三个中国朋友。|I have three Chinese friends.
+商店|shop, store|这个商店很大。|This shop is very big.
+上|up, on, above; to go up|书在桌子上。|The book is on the table.
+上班|to go to work, to start work|你几点上班？|What time do you start work?
+上课|to attend class, to start class|我们八点上课。|We start class at eight.
+上午|morning (before noon)|我上午有课。|I have class in the morning.
+上学|to go to school|孩子们都上学了。|The children have all gone to school.
+少|few, little|今天来的人很少。|Few people came today.
+谁|who|他是谁？|Who is he?
+什么|what|这是什么？|What is this?
+生病|to get sick|她生病了，在家休息。|She's sick and resting at home.
+十|ten|我十点睡觉。|I go to sleep at ten.
+时候|time, moment (when)|你什么时候回来？|When are you coming back?
+时间|time|你有时间吗？|Do you have time?
+事|matter, thing to do|你有什么事？|What can I do for you?
+是|to be|我是学生。|I am a student.
+手机|cell phone, mobile phone|我的手机在哪儿？|Where is my phone?
+书|book|这本书很好看。|This book is really good.
+书店|bookstore|我在书店买了一本书。|I bought a book at the bookstore.
+水|water|请给我一杯水。|Please give me a glass of water.
+水果|fruit|你喜欢吃什么水果？|What fruit do you like to eat?
+睡|to sleep|我昨天睡得很晚。|I went to sleep late yesterday.
+睡觉|to sleep, to go to bed|孩子在睡觉。|The child is sleeping.
+说|to speak, to say|你会说中文吗？|Can you speak Chinese?
+说话|to talk, to speak|他不爱说话。|He doesn't like to talk.
+四|four|四个人坐一张桌子。|Four people sit at one table.
+岁|years old|你的孩子几岁了？|How old is your child?
+他|he, him|他是我弟弟。|He is my younger brother.
+他们|they, them (people)|他们在上课。|They are in class.
+它|it|这是我的狗，它三岁了。|This is my dog. It's three years old.
+它们|they, them (animals or things)|我有两只猫，它们都很漂亮。|I have two cats. They are both beautiful.
+她|she, her|她是我姐姐。|She is my older sister.
+她们|they, them (all female)|她们都是大学生。|They are all university students.
+太|too, extremely|太好了！|That's great!
+天|day; sky|我在这里住了三天。|I stayed here for three days.
+天气|weather|明天天气怎么样？|What will the weather be like tomorrow?
+听|to listen|我喜欢听歌。|I like listening to songs.
+听见|to hear|你听见了吗？|Did you hear it?
+同学|classmate|她是我的小学同学。|She is my primary school classmate.
+外|outside, outer|门外有人。|There is someone outside the door.
+外边|outside (place)|孩子们在外边玩儿。|The children are playing outside.
+玩|to play, to have fun|我们去外边玩吧。|Let's go outside and play.
+晚|late|太晚了，睡觉吧。|It's too late. Go to sleep.
+晚饭|dinner, supper|晚饭吃什么？|What's for dinner?
+晚上|evening, night|今天晚上我没有时间。|I don't have time this evening.
+喂|hello (on the phone)|喂，请问您找谁？|Hello, who are you looking for?
+问|to ask|我可以问一个问题吗？|May I ask a question?
+问题|question; problem|老师，我有问题。|Teacher, I have a question.
+我|I, me|我是英国人。|I am British.
+我们|we, us|我们是好朋友。|We are good friends.
+五|five|我家有五口人。|There are five people in my family.
+午饭|lunch|我十二点吃午饭。|I eat lunch at twelve.
+喜欢|to like|我喜欢看电影。|I like watching movies.
+下|down, under; next; to go down|小狗在桌子下。|The puppy is under the table.
+下班|to finish work|我六点下班。|I finish work at six.
+下课|to finish class|你们几点下课？|What time do you finish class?
+下午|afternoon|我们下午三点见。|See you at three in the afternoon.
+下雨|to rain|今天会下雨吗？|Will it rain today?
+先生|Mr., sir; husband|王先生是我们的老师。|Mr. Wang is our teacher.
+现在|now|你现在在哪儿？|Where are you now?
+想|to want to; to think; to miss|我想回家。|I want to go home.
+小|small, little|这件衣服太小了。|This piece of clothing is too small.
+小朋友|child, kid|小朋友，你几岁了？|How old are you, little one?
+小时|hour|我每天学习一个小时。|I study for one hour every day.
+小学|primary school|我女儿在上小学。|My daughter is in primary school.
+小学生|primary school student|这些小学生都会唱歌。|These primary school students can all sing.
+些|some (plural measure word)|我想买些水果。|I want to buy some fruit.
+写|to write|请写你的名字。|Please write your name.
+谢谢|thank you|谢谢大家！|Thank you, everyone!
+新|new|这是我的新手机。|This is my new phone.
+星期|week|我学了三个星期汉语。|I've studied Chinese for three weeks.
+星期日|Sunday|星期日我在家休息。|On Sunday I rest at home.
+星期天|Sunday (spoken)|星期天你想做什么？|What do you want to do on Sunday?
+休息|to rest|我们休息十分钟吧。|Let's rest for ten minutes.
+学|to learn|你想学什么？|What do you want to learn?
+学生|student|这个学校有一千个学生。|This school has a thousand students.
+学习|to study|他每天学习中文。|He studies Chinese every day.
+学校|school|学校里有很多人。|There are many people at the school.
+雪|snow|昨天下雪了。|It snowed yesterday.
+要|to want; to need; will|我要一杯茶。|I'd like a cup of tea.
+也|also, too|我也喜欢喝茶。|I like drinking tea too.
+一|one|我有一个哥哥。|I have one older brother.
+一半|half (of something)|我们班一半是女生。|Half of our class are girls.
+一点儿|a little, a bit|我想喝一点儿水。|I'd like to drink a little water.
+一下|a moment, briefly|请等一下。|Please wait a moment.
+一些|some, a few|我买了一些面包。|I bought some bread.
+衣服|clothes|这些衣服是谁的？|Whose clothes are these?
+医生|doctor|医生说我要多休息。|The doctor says I need to rest more.
+医院|hospital|医院在哪里？|Where is the hospital?
+椅子|chair|这个椅子是新的。|This chair is new.
+有|to have; there is|我有一只猫。|I have a cat.
+有的|some (of them)|有的人喜欢喝茶。|Some people like to drink tea.
+有点儿|a bit, rather (often negative)|我有点儿累。|I'm a bit tired.
+有些|some; somewhat|有些汉字很难写。|Some Chinese characters are hard to write.
+雨|rain|外边的雨很大。|It's raining hard outside.
+元|yuan (Chinese currency)|一本书三十元。|One book is thirty yuan.
+月|month; moon|你几月去中国？|What month are you going to China?
+再|again; then|请再说一下。|Please say it again.
+再见|goodbye|老师，再见！|Goodbye, teacher!
+在|to be at; at, in; in the middle of|我在家。|I am at home.
+早|early|你今天来得真早。|You came really early today.
+早饭|breakfast|我没吃早饭。|I didn't eat breakfast.
+早上|early morning|早上好！|Good morning!
+怎么|how; how come|这个字怎么读？|How do you read this character?
+怎么样|how is it?, how about it?|这个电影怎么样？|How is this movie?
+找|to look for|你在找什么？|What are you looking for?
+这|this|这是我妈妈。|This is my mom.
+这边|over here, this side|请来这边坐。|Please come and sit over here.
+这个|this one|我喜欢这个。|I like this one.
+这里|here|这里有人吗？|Is anyone sitting here?
+这儿|here (spoken, northern)|我们在这儿吃饭吧。|Let's eat here.
+这些|these|这些是我的书。|These are my books.
+真|really, truly|你的猫真漂亮！|Your cat is really beautiful!
+正在|in the middle of (doing)|他正在打电话。|He is in the middle of a phone call.
+只|measure word for animals|我有一只小猫。|I have a kitten.|一只
+知道|to know (a fact)|我不知道他的名字。|I don't know his name.
+中国|China|我爱中国菜。|I love Chinese food.
+中文|Chinese language|你的中文真好！|Your Chinese is really good!
+中午|noon, midday|中午我们吃饺子。|We're having dumplings at noon.
+中学|middle school, secondary school|我弟弟在上中学。|My younger brother is in middle school.
+中学生|middle school student|她是中学生，今年十四岁。|She's a middle school student and is fourteen this year.
+住|to live, to stay|我住在公司那边。|I live over by my company.
+桌子|table, desk|桌子上有一本书。|There is a book on the table.
+字|character, word|这个字我不认识。|I don't recognize this character.
+昨天|yesterday|昨天是星期三。|Yesterday was Wednesday.
+坐|to sit; to travel by|我坐火车去上班。|I take the train to work.
+做|to do, to make|你在做什么？|What are you doing?
+做饭|to cook|你会做饭吗？|Can you cook?
