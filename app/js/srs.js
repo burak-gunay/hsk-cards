@@ -87,6 +87,16 @@ export function plan(words, cards, newLeft, now) {
   return { learning, due, fresh: fresh.slice(0, Math.max(0, newLeft)), unseen: fresh.length };
 }
 
+// Correct answers still needed to finish the day. New words need two; everything else needs one.
+export const stepsLeft = ({ learning, due, fresh }, cards) =>
+  fresh.length * 2 + due.length + learning.reduce((n, w) => n + (cards[w.id].ivl > 0 || cards[w.id].step > 0 ? 1 : 2), 0);
+
+export function cardLabel(card) {
+  if (!card) return 'New word';
+  if (card.state === 'review') return 'Review';
+  return card.step > 0 ? 'Second check' : 'Missed earlier';
+}
+
 // What to show next: a repeat whose wait is over, then reviews, then new words, then repeats still waiting.
 export function nextWord({ learning, due, fresh }, cards, now, lastId) {
   const ready = learning.filter((w) => cards[w.id].due <= now);

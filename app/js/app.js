@@ -1,5 +1,5 @@
 import { h, show as render } from './dom.js';
-import { state, save } from './store.js';
+import { state, sync, change } from './store.js';
 import * as study from './study.js';
 import * as quiz from './quiz.js';
 import * as words from './words.js';
@@ -46,13 +46,18 @@ window.addEventListener('hashchange', route);
 // Left open overnight, the Today screen should show the new day's words.
 document.addEventListener('visibilitychange', () => { if (!document.hidden && view.querySelector('.today')) route(); });
 
+// Another tab saved something. Leave a card or quiz in progress alone; it checks again when answered.
+window.addEventListener('storage', () => {
+  sync();
+  if (deck.length && !view.querySelector('.bar-top')) route();
+});
+
 try {
   levels = await json('data/levels.json');
   const known = state.settings.levels.filter((x) => levels.some((l) => l.level === x));
-  state.settings.levels = known.length ? known : [levels[0].level];
+  if (!known.length) change((s) => { s.settings.levels = [levels[0].level]; });
   await loadDeck();
   route();
-  save();
   navigator.storage?.persist?.();
 } catch (e) {
   console.error(e);

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { schedule, plan, nextWord, dayKey, dayStart, group } from '../app/js/srs.js';
+import { schedule, plan, nextWord, dayKey, dayStart, group, stepsLeft } from '../app/js/srs.js';
 import { checkPinyin, checkMeaning } from '../app/js/answers.js';
 import { stampedWorker } from '../tools/stamp.mjs';
 
@@ -92,6 +92,43 @@ test('words marked as known leave the schedule, and unmarking restores them', as
   assert.equal(restored.updated, 2);
   toggleKnown(a.id); toggleKnown(b.id);
   assert.deepEqual(state.cards, { [a.id]: before });
+});
+
+test('two open tabs never overwrite each other', async () => {
+  let saved = null;
+  globalThis.localStorage = { getItem: () => saved, setItem: (_, v) => { saved = v; } };
+  const a = await import('../app/js/store.js?tab=a');
+  const b = await import('../app/js/store.js?tab=b');
+  a.change((s) => { s.cards.one = { last: 1 }; a.tally(s, 'd', { fresh: 1 }); });
+  b.change((s) => { s.cards.two = { last: 2 }; b.tally(s, 'd', { fresh: 1 }); s.settings.newPerDay = 20; });
+  a.change((s) => { s.cards.three = { last: 3 }; a.tally(s, 'd', { fresh: 1 }); });
+  const out = JSON.parse(saved);
+  assert.deepEqual(Object.keys(out.cards), ['one', 'two', 'three']);
+  assert.deepEqual([out.log.d.fresh, out.settings.newPerDay], [3, 20]);
+});
+
+test('if storage is full, this session still keeps its answers', async () => {
+  const old = JSON.stringify({ version: 1, cards: {}, log: {}, settings: {} });
+  globalThis.localStorage = { getItem: () => old, setItem() { throw new Error('full'); } };
+  const s = await import('../app/js/store.js?full');
+  assert.equal(s.change((x) => { x.cards.one = { last: 1 }; }), false);
+  s.sync();
+  assert.ok(s.state.cards.one);
+});
+
+test('every "Got it" moves the day forward by one step', () => {
+  const cards = {};
+  const words = deck.slice(0, 10).map((x) => ({ ...x, order: 0 }));
+  let now = noon, fresh = 0, last, left = 20;
+  while (left) {
+    const p = plan(words, cards, 10 - fresh, now);
+    assert.equal(stepsLeft(p, cards), left--);
+    const w = nextWord(p, cards, now, last);
+    if (!cards[w.id]) fresh++;
+    cards[w.id] = schedule(cards[w.id], true, now);
+    last = w.id; now += 5000;
+  }
+  assert.equal(stepsLeft(plan(words, cards, 0, now), cards), 0);
 });
 
 test('typed pinyin', () => {

@@ -16,28 +16,41 @@ function load() {
 
 export const state = load();
 
-export function save() {
+// The app can be open in two tabs, so every change starts from what is saved now, not from what this tab last saw.
+let stuck = false; // storage refused our last save, so memory is newer than storage
+export function sync() {
+  if (stuck || localStorage.getItem(KEY) === null) return;
+  Object.assign(state, load());
+}
+
+export function change(edit) {
+  sync();
+  edit(state);
   try {
     localStorage.setItem(KEY, JSON.stringify(state));
-    return true;
+    stuck = false;
   } catch {
-    return false;
+    stuck = true;
   }
+  return !stuck;
 }
 
-export function toggleKnown(id) {
-  const card = state.cards[id];
-  if (card?.state !== 'known') state.cards[id] = markKnown(card, Date.now());
-  else if (card.prev) state.cards[id] = card.prev;
-  else delete state.cards[id];
-  return save();
+export const NO_DAY = { fresh: 0, total: 0, got: 0 };
+
+// Adds to a day's tally: new words met, cards answered, cards remembered.
+export function tally(s, day, add) {
+  const d = { ...NO_DAY, ...s.log[day] };
+  s.log[day] = { fresh: d.fresh + (add.fresh ?? 0), total: d.total + (add.total ?? 0), got: d.got + (add.got ?? 0) };
 }
 
-export function reset() {
-  state.cards = {};
-  state.log = {};
-  return save();
-}
+export const setCard = (s, id, card) => { if (card) s.cards[id] = card; else delete s.cards[id]; };
+
+export const toggleKnown = (id) => change((s) => {
+  const card = s.cards[id];
+  setCard(s, id, card?.state === 'known' ? card.prev : markKnown(card, Date.now()));
+});
+
+export const reset = () => change((s) => { s.cards = {}; s.log = {}; });
 
 export const backup = () => JSON.stringify({ app: 'hsk-cards', ...state }, null, 1);
 
@@ -57,7 +70,7 @@ export function merge(current, incoming) {
   }
   const log = { ...current.log };
   for (const [day, n] of Object.entries(incoming.log ?? {})) {
-    log[day] = { fresh: Math.max(log[day]?.fresh ?? 0, n.fresh ?? 0), total: Math.max(log[day]?.total ?? 0, n.total ?? 0) };
+    log[day] = { fresh: Math.max(log[day]?.fresh ?? 0, n.fresh ?? 0), total: Math.max(log[day]?.total ?? 0, n.total ?? 0), got: Math.max(log[day]?.got ?? 0, n.got ?? 0) };
   }
   return { cards, log, updated };
 }

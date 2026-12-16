@@ -1,6 +1,6 @@
 import { h, toast, show as render } from './dom.js';
-import { state, save, toggleKnown } from './store.js';
-import { schedule, nextLabel, plan, nextWord, dayKey, group } from './srs.js';
+import { state, sync, change, tally, setCard, NO_DAY } from './store.js';
+import { schedule, nextLabel, plan, nextWord, dayKey, group, markKnown, stepsLeft, cardLabel } from './srs.js';
 import { grid, reveal, example, soundButton, sayWord } from './parts.js';
 
 let undo = null;
@@ -9,7 +9,7 @@ let keys = {};
 export const onKey = (key) => keys[key]?.();
 export const stop = () => { keys = {}; undo = null; };
 
-const today = () => state.log[dayKey(Date.now())] ?? { fresh: 0, total: 0 };
+const today = () => state.log[dayKey(Date.now())] ?? NO_DAY;
 const currentPlan = (words) => plan(words, state.cards, state.settings.newPerDay - today().fresh, Date.now());
 
 function installTip() {
@@ -22,6 +22,7 @@ function installTip() {
 
 export function home(view, words) {
   stop();
+  sync();
   const p = currentPlan(words);
   const reviews = p.due.length + p.learning.length;
   const total = reviews + p.fresh.length;
@@ -42,9 +43,7 @@ export function home(view, words) {
         h('h2', null, "You're done for today"),
         h('p', null, p.unseen ? 'New words and reviews arrive tomorrow. The quiz is open any time.' : 'There are no new words left in this list.'),
         p.unseen ? h('button.secondary', { type: 'button', onclick: () => {
-          const key = dayKey(Date.now());
-          state.log[key] = { ...today(), fresh: today().fresh - 5 };
-          save();
+          change((s) => tally(s, dayKey(Date.now()), { fresh: -5 }));
           session(view, words);
         } }, 'Learn 5 more words') : null),
     h('section.progress', null,
@@ -56,10 +55,12 @@ export function home(view, words) {
 }
 
 function session(view, words, lastId) {
+  sync();
   const p = currentPlan(words);
   const word = nextWord(p, state.cards, Date.now(), lastId);
   if (!word) { home(view, words); return; }
-  const left = p.learning.length + p.due.length + p.fresh.length;
+  const got = today().got ?? 0;
+  const percent = Math.round((100 * got) / (got + stepsLeft(p, state.cards)));
   const front = state.settings.front;
   const card = state.cards[word.id];
 
@@ -80,15 +81,24 @@ function session(view, words, lastId) {
   const knowIt = () => h('button.text', { type: 'button', onclick: claim }, 'I already know this');
   below.append(show, knowIt());
 
-  function remember() {
-    const key = dayKey(Date.now());
-    undo = { id: word.id, card, key, log: state.log[key] };
+  // Saves one answer, remembering how to take it back.
+  function record(next, add) {
+    sync();
+    // Already answered in another tab: leave that result alone and move on.
+    if (state.cards[word.id]?.last === card?.last) {
+      const day = dayKey(Date.now());
+      const saved = change((s) => { setCard(s, word.id, next); tally(s, day, add); });
+      undo = { id: word.id, before: card, after: next.last, day, add };
+      if (!saved) toast("Couldn't save your progress. This device may be out of storage.");
+    }
+    session(view, words, word.id);
   }
 
   function claim() {
-    remember();
-    if (!toggleKnown(word.id)) toast("Couldn't save your progress. This device may be out of storage.");
-    session(view, words, word.id);
+    const now = Date.now();
+    // A word met today gives its place among the new words back.
+    const metToday = card?.state === 'learning' && card.ivl === 0 && dayKey(card.last) === dayKey(now);
+    record(markKnown(card, now), { fresh: metToday ? -1 : 0 });
   }
 
   function answer() {
@@ -110,23 +120,19 @@ function session(view, words, lastId) {
     keys = { ...keys, ' ': () => grade(true), Enter: () => grade(true), 1: () => grade(false), 2: () => grade(true) };
   }
 
-  function grade(gotIt) {
-    const now = Date.now();
-    const key = dayKey(now);
-    remember();
-    const t = today();
-    state.cards[word.id] = schedule(card, gotIt, now);
-    state.log[key] = { fresh: t.fresh + (card ? 0 : 1), total: t.total + 1 };
-    if (!save()) toast("Couldn't save your progress. This device may be out of storage.");
-    session(view, words, word.id);
-  }
+  const grade = (gotIt) => record(schedule(card, gotIt, Date.now()), { fresh: card ? 0 : 1, total: 1, got: gotIt ? 1 : 0 });
 
   const goBack = () => {
     if (!undo) return;
-    if (undo.card) state.cards[undo.id] = undo.card; else delete state.cards[undo.id];
-    if (undo.log) state.log[undo.key] = undo.log; else delete state.log[undo.key];
+    const { id, before, after, day, add } = undo;
     undo = null;
-    save();
+    sync();
+    if (state.cards[id]?.last === after) {
+      change((s) => {
+        setCard(s, id, before);
+        tally(s, day, Object.fromEntries(Object.entries(add).map(([k, n]) => [k, -n])));
+      });
+    }
     session(view, words);
   };
 
@@ -134,9 +140,10 @@ function session(view, words, lastId) {
   render(view,
     h('header.bar-top', null,
       h('button.text', { type: 'button', onclick: () => home(view, words) }, 'Close'),
-      h('span.left', null, `${left} left${card ? '' : ', new word'}`),
+      h('div.day', { role: 'progressbar', 'aria-label': "Today's progress", 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(percent) },
+        h('span', { style: `width:${percent}%` })),
       h('button.text', { type: 'button', disabled: !undo, onclick: goBack }, 'Undo')),
-    h('section.card', null, face, hints),
+    h('section.card', null, h('p.kind', null, cardLabel(card)), face, hints),
     below);
   view.scrollTo?.(0, 0);
 }

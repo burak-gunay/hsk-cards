@@ -1,14 +1,13 @@
 import { h, toast, show as render } from './dom.js';
-import { state, save, reset, backup, merge } from './store.js';
+import { state, change, reset, backup, merge } from './store.js';
 import { dayKey } from './srs.js';
 import { say } from './parts.js';
 
 export function home(view, levels, reload) {
-  const s = state.settings;
-  const set = (k, v) => { s[k] = v; save(); };
+  const set = (k, v) => change((s) => { s.settings[k] = v; });
   const select = (label, key, options, note) => h('label.field', null, h('span', null, label, note ? h('small', null, note) : null),
-    h('select', { onchange: (e) => { const raw = e.target.value; set(key, typeof s[key] === 'number' ? Number(raw) : raw); if (key === 'rate') say('你好'); } },
-      options.map(([v, t]) => h('option', { value: String(v), selected: s[key] === v }, t))));
+    h('select', { onchange: (e) => { const raw = e.target.value; set(key, typeof state.settings[key] === 'number' ? Number(raw) : raw); if (key === 'rate') say('你好'); } },
+      options.map(([v, t]) => h('option', { value: String(v), selected: state.settings[key] === v }, t))));
 
   const offline = h('p.note', null, 'Checking offline copy...');
   offlineStatus().then((t) => { offline.textContent = t; });
@@ -18,10 +17,9 @@ export function home(view, levels, reload) {
     file.value = '';
     if (!picked) return;
     try {
-      const { cards, log, updated } = merge(state, JSON.parse(await picked.text()));
-      state.cards = cards;
-      state.log = log;
-      save();
+      const incoming = JSON.parse(await picked.text());
+      let updated = 0;
+      change((s) => { const m = merge(s, incoming); s.cards = m.cards; s.log = m.log; updated = m.updated; });
       toast(updated ? `Added progress for ${updated} words.` : 'This device was already up to date.');
     } catch (e) {
       toast(e instanceof SyntaxError ? "That file isn't an HSK Cards backup." : e.message);
@@ -38,8 +36,8 @@ export function home(view, levels, reload) {
     h('section.group', null,
       h('h2', null, 'Levels'),
       levels.map((l) => h('label.field', null, h('span', null, `HSK ${l.level}`, h('small', null, `${l.count} words`)),
-        h('input', { type: 'checkbox', checked: s.levels.includes(l.level), onchange: (e) => {
-          const next = levels.map((x) => x.level).filter((x) => (x === l.level ? e.target.checked : s.levels.includes(x)));
+        h('input', { type: 'checkbox', checked: state.settings.levels.includes(l.level), onchange: (e) => {
+          const next = levels.map((x) => x.level).filter((x) => (x === l.level ? e.target.checked : state.settings.levels.includes(x)));
           if (!next.length) { e.target.checked = true; toast('Keep at least one level on.'); return; }
           set('levels', next);
           reload();
