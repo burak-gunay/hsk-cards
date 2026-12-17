@@ -120,6 +120,15 @@ input[type="text"], input[type="search"] { width: 100%; min-height: 54px; paddin
 ::placeholder { color: var(--soft); opacity: 1; }
 .verdict { border-left: 4px solid var(--green); padding: 4px 14px; } .verdict.wrong { border-color: var(--red); }
 .verdict strong { color: var(--green); } .verdict.wrong strong { color: var(--red); }
+.streak { margin-left: 10px; padding: 2px 9px; border-radius: 99px; background: var(--mark); color: var(--ink); font-size: .84rem; font-weight: 560; }
+.confetti { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 5; }
+.confetti i { position: absolute; top: 45%; width: 9px; height: 14px; border-radius: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .option.right { animation: pop .32s ease-out; }
+  .option.wrong { animation: nudge .3s ease-out; }
+}
+@keyframes pop { 40% { transform: scale(1.035); } }
+@keyframes nudge { 25% { transform: translateX(-5px); } 60% { transform: translateX(4px); } }
 .missed li { display: flex; gap: 16px; align-items: baseline; padding: 12px 0; } .missed strong { font-size: 1.4rem; min-width: 4.5rem; font-weight: 500; }
 .missed em { font-style: normal; color: var(--green); }
 

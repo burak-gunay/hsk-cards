@@ -2,6 +2,7 @@ import { h, zh, show as render } from './dom.js';
 import { state, change } from './store.js';
 import { shuffle, remaining, answer, nextRound } from './loop.js';
 import { checkPinyin, checkMeaning, checkHanzi, typeable, wrongChoices, threeDifferent } from './answers.js';
+import { play, confetti, celebrate } from './fanfare.js';
 import { grid, soundButton, sayWord } from './parts.js';
 
 const LENGTH = 10;
@@ -15,6 +16,7 @@ const KINDS = [
   { id: 'type-meaning', name: 'Type the meaning', note: 'Any listed meaning counts' },
 ];
 let everyWord = false;
+let streak = 0; // right answers in a row since this quiz was opened
 
 export function home(view, words) {
   const studied = words.filter((w) => state.cards[w.id]);
@@ -52,18 +54,28 @@ function question(view, words, kind, word, { count, side = '', nextLabel, answer
   const section = h('section.card', null, h('div.face', null, prompt));
 
   const done = (right, note) => {
-    answered(right);
+    const before = streak;
+    const roundOver = answered(right) === 'round over';
+    cheer(right, roundOver);
     const go = h('button.primary', { type: 'button', onclick: next }, typeof nextLabel === 'function' ? nextLabel() : nextLabel);
     const verdict = h(`div.verdict.${right ? 'right' : 'wrong'}`, { role: 'status' },
-      h('strong', null, right ? 'Correct' : 'Not quite'),
+      h('strong', null, right ? 'Correct ' : 'Not quite', streak >= 3 ? h('span.streak', null, `${streak} in a row`) : null),
       note ? h('p', null, note) : null,
       h('p', null, zh(word.w), ` ${word.p}`), h('p', null, word.en));
     const override = typing && !right
-      ? h('button.text', { type: 'button', onclick: () => { answered(true); next(); } }, 'I was right') : null;
+      ? h('button.text', { type: 'button', onclick: () => { streak = before; answered(true); cheer(true); next(); } }, 'I was right') : null;
     below.append(verdict, go, ...(override ? [override] : []));
     go.focus({ preventScroll: true });
     go.scrollIntoView({ block: 'nearest' });
   };
+
+  // A chime for every answer, and confetti for every fifth right one in a row.
+  function cheer(right, roundOver) {
+    streak = right ? streak + 1 : 0;
+    if (roundOver) { celebrate(); return; }
+    play(right ? 'right' : 'wrong', streak);
+    if (streak && streak % 5 === 0) confetti(24);
+  }
 
   if (typing) {
     const input = h('input', { type: 'text', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', enterkeyhint: 'done',
@@ -118,6 +130,7 @@ const loopNote = (studied) => {
 };
 
 function runLoop(view, words) {
+  streak = 0;
   const mine = () => words.filter((w) => state.cards[w.id]);
   let queue = [];
 
@@ -130,7 +143,11 @@ function runLoop(view, words) {
     question(view, words, KINDS[0], word, {
       count: `${studied.length - remaining(studied, state.loop).length + 1} of ${studied.length}`, side: `Round ${state.loop.round}`,
       nextLabel: () => (remaining(mine(), state.loop).length ? 'Next' : `Start round ${state.loop.round + 1}`),
-      answered: (right) => change((s) => { const r = answer(queue, s.loop, right); queue = r.queue; s.loop = r.loop; }),
+      answered: (right) => {
+        change((s) => { const r = answer(queue, s.loop, right); queue = r.queue; s.loop = r.loop; });
+        // With only a few words, a fanfare every round would be too much.
+        return studied.length >= 5 && !remaining(mine(), state.loop).length ? 'round over' : null;
+      },
       next: () => ask(word.id),
     });
   }
@@ -141,6 +158,7 @@ function run(view, words, pool, kind) {
   const usable = kind.id === 'type-meaning' ? pool.filter(typeable) : pool;
   const questions = shuffle(usable).slice(0, LENGTH);
   const results = [];
+  streak = 0;
 
   function ask(i) {
     if (i === questions.length) { finish(); return; }
@@ -152,13 +170,16 @@ function run(view, words, pool, kind) {
 
   function finish() {
     const missed = questions.filter((_, i) => !results[i]);
+    const score = questions.length - missed.length;
+    const praise = !missed.length ? 'Perfect! Every one right.' : score >= questions.length * 0.8 ? 'Great work.' : 'Good practice. The missed ones are below.';
     render(view,
-      h('header.top', null, h('h1', null, `${questions.length - missed.length} of ${questions.length} correct`)),
+      h('header.top', null, h('h1', null, `${score} of ${questions.length} correct`), h('p', null, praise)),
       missed.length ? h('section', null, h('h2', null, 'Words to look at again'),
         h('ul.missed', null, missed.map((w) => h('li', null, zh(w.w, 'strong'), h('span', null, h('em', null, w.p), ` ${w.en}`))))) : null,
       h('div.below', null,
         h('button.primary', { type: 'button', onclick: () => run(view, words, pool, kind) }, 'Another ten'),
         h('button.text', { type: 'button', onclick: () => home(view, words) }, 'All quizzes')));
+    if (score >= questions.length * 0.8) celebrate(); else play('done');
   }
 
   ask(0);

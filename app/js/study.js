@@ -1,6 +1,7 @@
 import { h, toast, show as render } from './dom.js';
 import { state, sync, change, tally, setCard, NO_DAY } from './store.js';
 import { schedule, nextLabel, plan, nextWord, dayKey, group, markKnown, stepsLeft, cardLabel } from './srs.js';
+import { celebrate } from './fanfare.js';
 import { grid, reveal, example, soundButton, sayWord } from './parts.js';
 
 let undo = null;
@@ -58,7 +59,11 @@ function session(view, words, lastId) {
   sync();
   const p = currentPlan(words);
   const word = nextWord(p, state.cards, Date.now(), lastId);
-  if (!word) { home(view, words); return; }
+  if (!word) {
+    home(view, words);
+    if (lastId) celebrate(); // the day's last card was just answered
+    return;
+  }
   const got = today().got ?? 0;
   const percent = Math.round((100 * got) / (got + stepsLeft(p, state.cards)));
   const front = state.settings.front;
