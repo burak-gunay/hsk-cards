@@ -50,7 +50,8 @@ export function readings(marked) {
   return { text, given };
 }
 
-export function sentencePinyin(marked, { dict, chars }) {
+// The sentence as words, each [characters, pinyin as shown], with punctuation as [mark].
+export function sentenceParts(marked, { dict, chars }) {
   const { text, given } = readings(marked);
   const tokens = [];
   for (let i = 0; i < text.length; ) {
@@ -73,12 +74,20 @@ export function sentencePinyin(marked, { dict, chars }) {
     if (t.w === '不' && firstTone(next) === 4) t.p = 'bú';
     if (t.w === '一' && tokens[i - 1]?.w !== '第' && !/^[月日]$/.test(tokens[i + 1].w)) t.p = firstTone(next) === 4 ? 'yí' : 'yì';
   });
-  let out = '';
   let start = true;
-  for (const t of tokens) {
-    if (t.punct) { out += t.punct; if ('.?!'.includes(t.punct)) start = true; continue; }
-    out += (out ? ' ' : '') + (start ? t.p[0].toUpperCase() + t.p.slice(1) : t.p);
+  let at = 0;
+  return tokens.map((t) => {
+    if (t.punct) { if ('.?!'.includes(t.punct)) start = true; return [text[at++]]; }
+    const shown = start ? t.p[0].toUpperCase() + t.p.slice(1) : t.p;
     start = false;
-  }
+    at += t.w.length;
+    return [t.w, shown];
+  });
+}
+
+const PINYIN_PUNCT = Object.fromEntries(Object.entries(PUNCT));
+export function sentencePinyin(marked, dictionary) {
+  let out = '';
+  for (const [w, p] of sentenceParts(marked, dictionary)) out += p === undefined ? PINYIN_PUNCT[w] : (out ? ' ' : '') + p;
   return out;
 }

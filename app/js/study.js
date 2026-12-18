@@ -76,7 +76,7 @@ function session(view, words, lastId) {
 
   const soundHint = h('button.hint', { type: 'button', onclick: () => sayWord(word) }, 'Sound');
   const pinyinHint = reveal('Pinyin', pinyin);
-  const exampleHint = word.zh ? reveal('Example', () => example(word)) : null;
+  const exampleHint = word.zh ? reveal('Example', () => example(word, false, true)) : null;
 
   if (front === 'hanzi') { face.append(grid(word.w)); hints.append(pinyinHint, soundHint, ...(exampleHint ? [exampleHint] : [])); }
   if (front === 'both') { face.append(grid(word.w), pinyin()); hints.append(soundHint, ...(exampleHint ? [exampleHint] : [])); }
@@ -111,6 +111,7 @@ function session(view, words, lastId) {
   function answer() {
     const now = Date.now();
     const kept = [...hints.querySelectorAll('.example')]; // an example already opened stays as it was
+    kept.forEach((k) => { k.dataset.hideOwn = 'false'; });
     hints.remove();
     const open = kept[0] ?? (word.zh ? h('div.hints', null, reveal('Example', () => example(word))) : null);
     face.replaceChildren(

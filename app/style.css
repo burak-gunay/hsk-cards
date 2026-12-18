@@ -91,6 +91,16 @@ h2 { font-size: 1.05rem; }
 .example-row { display: flex; justify-content: center; align-items: center; gap: 4px; padding-left: 44px; }
 .sentence { font-size: 1.4rem; line-height: 1.4; text-align: center; }
 mark { background: var(--mark); color: inherit; border-radius: 4px; padding: 0 2px; }
+.example { position: relative; }
+.example p.pinyin { display: block; text-align: center; }
+.tok { border-radius: 4px; cursor: help; transition: background-color .1s; }
+.tok.mine { background: var(--mark); }
+.tok.on { background: var(--grid); color: var(--sheet); }
+.pinyin .tok.mine { background: none; text-decoration: underline 2px var(--mark); text-underline-offset: 4px; }
+.pinyin .tok.on { background: var(--grid); color: var(--sheet); text-decoration: none; }
+.gloss { position: absolute; z-index: 3; max-width: min(20rem, 100%); display: grid; gap: 1px; padding: 8px 12px; border-radius: 10px;
+  background: var(--ink); color: var(--paper); text-align: left; font-size: .92rem; line-height: 1.35; pointer-events: none; box-shadow: 0 4px 14px rgb(0 0 0 / .18); }
+.gloss strong { font-size: 1.15rem; font-weight: 500; } .gloss .pinyin { color: inherit; opacity: .8; }
 .example .reveal { flex-basis: 100%; min-height: 0; }
 
 .below { display: grid; gap: 10px; }
