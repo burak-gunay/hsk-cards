@@ -39,3 +39,7 @@ After changing anything in `app`, run `npm run build` so phones notice the updat
 | `official` | The official word list and where it came from |
 | `tools` | Build script and local server |
 | `test` | Automated checks |
+
+## Recorded word audio (only on your own computer)
+
+The public site uses the device's Chinese voice. A copy run with `npm start` also plays recorded words if a `local-audio/` folder sits next to `app/`, holding `index.json` (word id to `audio/<name>.mp3`) and a `files/` folder. That folder is in `.gitignore` and is never published.

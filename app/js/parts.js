@@ -1,13 +1,16 @@
 // Pieces shared by the study, quiz and words screens.
 import { h, zh, toast } from './dom.js';
 import { state } from './store.js';
-import { speak, hasVoice } from './audio.js';
+import { speak, hasVoice, hasRecording, playRecording } from './audio.js';
 
 export function say(text) {
   speak(text, state.settings.rate);
   if (!hasVoice()) toast('No Chinese voice found. Add one in your device settings, under Accessibility > Spoken Content > Voices.');
 }
-export const sayWord = (word) => say(word.say ?? word.w);
+export function sayWord(word) {
+  if (!hasRecording(word.id)) { say(word.say ?? word.w); return; }
+  playRecording(word.id, state.settings.rate).then((ok) => { if (!ok) say(word.say ?? word.w); });
+}
 
 // One practice-book square per character.
 export const grid = (text) => h('div.grid', { lang: 'zh-Hans', style: `--n:${[...text].length}` }, [...text].map((c) => h('span.cell', null, c)));

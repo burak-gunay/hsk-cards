@@ -10,6 +10,22 @@ function pick() {
 pick();
 synth?.addEventListener?.('voiceschanged', pick);
 
+// Recorded words, if this copy has them (only a copy run from this computer does). Otherwise the device voice is used.
+let recordings = {};
+fetch('audio/index.json').then((r) => (r.ok ? r.json() : {})).then((index) => { recordings = index; }).catch(() => {});
+export const hasRecording = (id) => Boolean(recordings[id]);
+
+let playing = null;
+// The recordings are already slow, so "Relaxed" plays them as they are.
+export async function playRecording(id, rate) {
+  synth?.cancel();
+  playing?.pause();
+  const audio = new Audio(recordings[id]);
+  playing = audio;
+  audio.playbackRate = rate / 0.8;
+  try { await audio.play(); return true; } catch { return false; }
+}
+
 export const hasVoice = () => { if (!voice) pick(); return Boolean(voice); };
 
 export function speak(text, rate) {
