@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { schedule, plan, nextWord, dayKey, dayStart, group, stepsLeft } from '../app/js/srs.js';
+import { schedule, plan, nextWord, dayKey, dayStart, group, stepsLeft, nextLabel as nextLabelFor } from '../app/js/srs.js';
 import { checkPinyin, checkMeaning, checkHanzi, overlaps, wrongChoices, threeDifferent } from '../app/js/answers.js';
 import { newLoop, remaining, answer, nextRound, shuffle } from '../app/js/loop.js';
 import { stampedWorker } from '../tools/stamp.mjs';
@@ -265,4 +265,27 @@ test('harder wrong choices look or sound alike, and are never also right', async
   }
   const big = deck.find((w) => w.w === '大');
   assert.ok(harderChoices(big, deck).some((x) => /[太天夫]/.test(x.w)));
+});
+
+test('rush mode: no gap over a week, and a missed word comes back daily for three days', () => {
+  let c = schedule(schedule(undefined, true, noon, true), true, noon, true);
+  const gaps = [c.gap ?? c.ivl], ivls = [c.ivl];
+  for (let i = 0; i < 5; i++) { c = schedule(c, true, c.due, true); gaps.push(c.gap ?? c.ivl); ivls.push(c.ivl); }
+  assert.deepEqual(gaps, [1, 3, 7, 7, 7, 7]);
+  assert.deepEqual(ivls.slice(0, 5), [1, 3, 8, 20, 50]); // memory strength grows as usual
+  assert.equal(group(c), 'learned');
+
+  c = schedule({ state: 'review', ivl: 20, ease: 2.5, lapses: 0, due: noon, last: noon - 20 * DAY }, false, noon, true);
+  c = schedule(c, true, c.due, true); // relearned the same day
+  const days = [];
+  for (let i = 0; i < 4; i++) { days.push([c.gap ?? c.ivl, c.daily ?? 0]); c = schedule(c, true, c.due, true); }
+  assert.deepEqual(days, [[1, 3], [1, 2], [1, 1], [6, 0]]);
+  assert.equal(nextLabelFor(schedule({ state: 'review', ivl: 30, ease: 2.5, lapses: 0, due: noon, last: noon }, true, noon, true)), 'Next: in 7 days');
+});
+
+test('turning rush mode on brings forward words due later than a week', () => {
+  const w = { ...deck[0], order: 0 };
+  const cards = { [w.id]: { state: 'review', ivl: 40, ease: 2.5, lapses: 0, due: noon + 32 * DAY, last: noon - 8 * DAY } };
+  assert.equal(plan([w], cards, 0, noon).due.length, 0);
+  assert.equal(plan([w], cards, 0, noon, true).due.length, 1);
 });

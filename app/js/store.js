@@ -3,7 +3,7 @@ import { markKnown } from './srs.js';
 import { newLoop, newHardLoop } from './loop.js';
 
 const KEY = 'hsk-cards:v1';
-const DEFAULTS = { newPerDay: 10, front: 'hanzi', levels: ['1'], rate: 0.8, chimes: true };
+const DEFAULTS = { newPerDay: 10, front: 'hanzi', levels: ['1'], rate: 0.8, chimes: true, rush: true };
 
 const blank = () => ({ version: 1, cards: {}, log: {}, loop: newLoop(), recall: newHardLoop(), settings: { ...DEFAULTS } });
 

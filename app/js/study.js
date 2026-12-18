@@ -11,7 +11,7 @@ export const onKey = (key) => keys[key]?.();
 export const stop = () => { keys = {}; undo = null; };
 
 const today = () => state.log[dayKey(Date.now())] ?? NO_DAY;
-const currentPlan = (words) => plan(words, state.cards, state.settings.newPerDay - today().fresh, Date.now());
+const currentPlan = (words) => plan(words, state.cards, state.settings.newPerDay - today().fresh, Date.now(), state.settings.rush);
 
 function installTip() {
   const iPhone = /iPhone|iPad/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -121,14 +121,14 @@ function session(view, words, lastId) {
       h('p.pos', null, word.pos),
       ...(open ? [open] : []));
     const choice = (kind, label, gotIt) => h(`button.grade.${kind}`, { type: 'button', onclick: () => grade(gotIt) },
-      h('span', null, label), h('small', null, nextLabel(schedule(card, gotIt, now))));
+      h('span', null, label), h('small', null, nextLabel(schedule(card, gotIt, now, state.settings.rush))));
     below.replaceChildren(
       h('div.grades', { role: 'group', 'aria-label': 'Did you know it?' }, choice('missed', "Didn't know it", false), choice('got', 'Got it', true)),
       knowIt());
     keys = { ...keys, ' ': () => grade(true), Enter: () => grade(true), 1: () => grade(false), 2: () => grade(true) };
   }
 
-  const grade = (gotIt) => record(schedule(card, gotIt, Date.now()), { fresh: card ? 0 : 1, total: 1, got: gotIt ? 1 : 0 });
+  const grade = (gotIt) => record(schedule(card, gotIt, Date.now(), state.settings.rush), { fresh: card ? 0 : 1, total: 1, got: gotIt ? 1 : 0 });
 
   const goBack = () => {
     if (!undo) return;
