@@ -133,6 +133,8 @@ input[type="text"], input[type="search"] { width: 100%; min-height: 54px; paddin
 ::placeholder { color: var(--soft); opacity: 1; }
 .verdict { border-left: 4px solid var(--green); padding: 4px 14px; } .verdict.wrong { border-color: var(--red); }
 .verdict strong { color: var(--green); } .verdict.wrong strong { color: var(--red); }
+.badge { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 99px; background: var(--mark); color: var(--ink); font-size: .78rem; font-weight: 560; vertical-align: 2px; }
+.hsk1-note .badge { margin-left: 0; }
 .streak { margin-left: 10px; padding: 2px 9px; border-radius: 99px; background: var(--mark); color: var(--ink); font-size: .84rem; font-weight: 560; }
 .confetti { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 5; }
 .confetti i { position: absolute; top: 45%; width: 9px; height: 14px; border-radius: 2px; }

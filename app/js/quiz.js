@@ -8,14 +8,15 @@ import { grid, soundButton, sayWord } from './parts.js';
 
 const LENGTH = 10;
 const KINDS = [
-  { id: 'meaning-pinyin', name: 'Pick the meaning', note: 'See characters and pinyin, choose the English' },
+  { id: 'meaning-pinyin', hsk1: true, name: 'Pick the meaning', note: 'See characters and pinyin, choose the English' },
   { id: 'meaning', name: 'Pick the meaning, no pinyin', note: 'See only characters, choose the English' },
   { id: 'hanzi', name: 'Pick the characters', note: 'See English, choose the Chinese' },
-  { id: 'listen', name: 'Listen and pick', note: 'Hear a word, choose the characters' },
+  { id: 'listen', hsk1: true, name: 'Listen and pick', note: 'Hear a word, choose the characters' },
   { id: 'type-pinyin', name: 'Type the pinyin', note: 'Tones are optional: ni hao, ni3 hao3 or nǐ hǎo' },
   { id: 'type-hanzi', name: 'Type the characters', note: 'See English, type Chinese. Needs a Chinese keyboard' },
   { id: 'type-meaning', name: 'Type the meaning', note: 'Any listed meaning counts' },
 ];
+const badge = () => h('span.badge', null, 'HSK 1 exam');
 let everyWord = false;
 let streak = 0; // right answers in a row since this quiz was opened
 
@@ -26,17 +27,18 @@ export function home(view, words) {
   const choice = (label, value) => h('button', { type: 'button', 'aria-pressed': String((pool === words) === value), disabled: !value && !enough,
     onclick: () => { everyWord = value; home(view, words); } }, label);
   render(view,
-    h('header.top', null, h('h1', null, 'Quiz'), h('p', null, 'Quizzes are practice and don\'t change your review schedule.')),
+    h('header.top', null, h('h1', null, 'Quiz'), h('p', null, 'Quizzes are practice and don\'t change your review schedule.'),
+      h('p.hsk1-note', null, badge(), ' The HSK 1 exam is listening and reading only, with pinyin printed, so these match it best. The others train recall, which you\'ll need for HSK 3 writing and for speaking.')),
     h('section.loop', null, h('h2', null, 'All my words, on loop'),
       studied.length ? null : h('p', null, 'Every word you have studied, round after round. Study a few words first.'),
-      LOOPS.map((l) => h('div.loop-kind', null, h('h3', null, l.name), h('p', null, studied.length ? loopNote(studied, l) : l.note),
+      LOOPS.map((l) => h('div.loop-kind', null, h('h3', null, l.name, l.hsk1 ? badge() : null), h('p', null, studied.length ? loopNote(studied, l) : l.note),
         h('button.primary', { type: 'button', disabled: !studied.length, onclick: () => runLoop(view, words, l) },
           remaining(studied, state[l.key]).length < studied.length || state[l.key].round > 1 ? 'Continue' : 'Start')))),
     h('h2', null, 'Ten questions'),
     h('div.segments', { role: 'group', 'aria-label': 'Words to quiz' },
       choice(enough ? `Studied (${studied.length})` : 'Studied (needs 10)', false), choice(`All (${words.length})`, true)),
     h('ul.list', null, KINDS.map((k) => h('li', null,
-      h('button.row', { type: 'button', onclick: () => run(view, words, pool, k) }, h('strong', null, k.name), h('span', null, k.note))))));
+      h('button.row', { type: 'button', onclick: () => run(view, words, pool, k) }, h('strong', null, k.name, k.hsk1 ? badge() : null), h('span', null, k.note))))));
 }
 
 // Shows one question. `answered` runs once the answer is in (again if a typed answer is overruled), `next` when moving on.
@@ -129,7 +131,7 @@ function question(view, words, kind, word, { count, side = '', nextLabel, answer
 }
 
 const LOOPS = [
-  { key: 'loop', name: 'Easier: pick the meaning', note: 'See characters and pinyin, choose the English. Missed words come back.',
+  { key: 'loop', hsk1: true, name: 'Easier: pick the meaning', note: 'See characters and pinyin, choose the English. Missed words come back.',
     kind: KINDS[0], answer: (q, l, right) => answer(q, l, right), nextRound },
   { key: 'recall', name: 'Harder: pick the characters', note: 'See English, choose from look-alike and sound-alike characters. Missed words need two right answers; ones you know fast sit out a round.',
     kind: KINDS[2], hard: true, answer: answerHard, nextRound: nextHardRound },
