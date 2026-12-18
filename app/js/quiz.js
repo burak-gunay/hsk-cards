@@ -1,6 +1,7 @@
 import { h, zh, show as render } from './dom.js';
 import { state, change } from './store.js';
-import { shuffle, remaining, answer, nextRound } from './loop.js';
+import { shuffle, remaining, answer, nextRound, answerHard, nextHardRound } from './loop.js';
+import { harderChoices } from './alike.js';
 import { checkPinyin, checkMeaning, checkHanzi, typeable, wrongChoices, threeDifferent } from './answers.js';
 import { play, confetti, celebrate } from './fanfare.js';
 import { grid, soundButton, sayWord } from './parts.js';
@@ -27,8 +28,10 @@ export function home(view, words) {
   render(view,
     h('header.top', null, h('h1', null, 'Quiz'), h('p', null, 'Quizzes are practice and don\'t change your review schedule.')),
     h('section.loop', null, h('h2', null, 'All my words, on loop'),
-      h('p', null, studied.length ? loopNote(studied) : 'Every word you have studied, round after round. Study a few words first.'),
-      h('button.primary', { type: 'button', disabled: !studied.length, onclick: () => runLoop(view, words) }, remaining(studied, state.loop).length < studied.length ? 'Continue' : 'Start')),
+      studied.length ? null : h('p', null, 'Every word you have studied, round after round. Study a few words first.'),
+      LOOPS.map((l) => h('div.loop-kind', null, h('h3', null, l.name), h('p', null, studied.length ? loopNote(studied, l) : l.note),
+        h('button.primary', { type: 'button', disabled: !studied.length, onclick: () => runLoop(view, words, l) },
+          remaining(studied, state[l.key]).length < studied.length || state[l.key].round > 1 ? 'Continue' : 'Start')))),
     h('h2', null, 'Ten questions'),
     h('div.segments', { role: 'group', 'aria-label': 'Words to quiz' },
       choice(enough ? `Studied (${studied.length})` : 'Studied (needs 10)', false), choice(`All (${words.length})`, true)),
@@ -37,8 +40,10 @@ export function home(view, words) {
 }
 
 // Shows one question. `answered` runs once the answer is in (again if a typed answer is overruled), `next` when moving on.
-function question(view, words, kind, word, { count, side = '', nextLabel, answered, next }) {
+function question(view, words, kind, word, { count, side = '', nextLabel, answered, next, hard = false }) {
+  const shown = Date.now();
   const distractors = (word) => {
+    if (hard) return harderChoices(word, words);
     const ok = wrongChoices(word, words).filter((w) => !(kind.id === 'listen' && w.p === word.p));
     // Wrong answers of the same type and length are harder to rule out.
     const close = shuffle(ok).sort((a, b) => Number(b.pos === word.pos) + Number(b.w.length === word.w.length) - Number(a.pos === word.pos) - Number(a.w.length === word.w.length));
@@ -55,7 +60,7 @@ function question(view, words, kind, word, { count, side = '', nextLabel, answer
 
   const done = (right, note) => {
     const before = streak;
-    const roundOver = answered(right) === 'round over';
+    const roundOver = answered(right, Date.now() - shown) === 'round over';
     cheer(right, roundOver);
     const go = h('button.primary', { type: 'button', onclick: next }, typeof nextLabel === 'function' ? nextLabel() : nextLabel);
     const verdict = h(`div.verdict.${right ? 'right' : 'wrong'}`, { role: 'status' },
@@ -123,13 +128,26 @@ function question(view, words, kind, word, { count, side = '', nextLabel, answer
   }
 }
 
-const loopNote = (studied) => {
-  const left = remaining(studied, state.loop).length;
-  return left === studied.length ? `${left} ${left === 1 ? 'word' : 'words'}. See characters and pinyin, choose the English. Missed words come back.`
-    : `Round ${state.loop.round}: ${studied.length - left} of ${studied.length} words done.`;
+const LOOPS = [
+  { key: 'loop', name: 'Easier: pick the meaning', note: 'See characters and pinyin, choose the English. Missed words come back.',
+    kind: KINDS[0], answer: (q, l, right) => answer(q, l, right), nextRound },
+  { key: 'recall', name: 'Harder: pick the characters', note: 'See English, choose from look-alike and sound-alike characters. Missed words need two right answers; ones you know fast sit out a round.',
+    kind: KINDS[2], hard: true, answer: answerHard, nextRound: nextHardRound },
+];
+
+// Words in this round: every studied word except those sitting it out.
+const inRound = (studied, loop) => studied.filter((w) => !(loop.skip ?? []).includes(w.id)).length;
+
+const loopNote = (studied, l) => {
+  const loop = state[l.key];
+  const left = remaining(studied, loop).length;
+  const total = inRound(studied, loop);
+  const resting = studied.length - total;
+  return left === total && loop.round === 1 ? `${studied.length} ${studied.length === 1 ? 'word' : 'words'}. ${l.note}`
+    : `Round ${loop.round}: ${total - left} of ${total} words done.${resting ? ` ${resting} you know well ${resting === 1 ? 'is' : 'are'} sitting this one out.` : ''}`;
 };
 
-function runLoop(view, words) {
+function runLoop(view, words, l) {
   streak = 0;
   const mine = () => words.filter((w) => state.cards[w.id]);
   let queue = [];
@@ -137,16 +155,19 @@ function runLoop(view, words) {
   function ask(lastId) {
     const studied = mine();
     if (!studied.length) { home(view, words); return; }
-    if (!queue.length) queue = shuffle(remaining(studied, state.loop));
-    if (!queue.length) change((s) => { const r = nextRound(studied, s.loop, lastId); queue = r.queue; s.loop = r.loop; });
+    if (!queue.length) queue = shuffle(remaining(studied, state[l.key]));
+    if (!queue.length) change((s) => { const r = l.nextRound(studied, s[l.key], lastId); queue = r.queue; s[l.key] = r.loop; });
     const word = queue[0];
-    question(view, words, KINDS[0], word, {
-      count: `${studied.length - remaining(studied, state.loop).length + 1} of ${studied.length}`, side: `Round ${state.loop.round}`,
-      nextLabel: () => (remaining(mine(), state.loop).length ? 'Next' : `Start round ${state.loop.round + 1}`),
-      answered: (right) => {
-        change((s) => { const r = answer(queue, s.loop, right); queue = r.queue; s.loop = r.loop; });
+    const loop = state[l.key];
+    const total = inRound(studied, loop);
+    question(view, words, l.kind, word, {
+      hard: l.hard,
+      count: `${Math.min(total, total - remaining(studied, loop).length + 1)} of ${total}`, side: `Round ${loop.round}`,
+      nextLabel: () => (remaining(mine(), state[l.key]).length ? 'Next' : `Start round ${state[l.key].round + 1}`),
+      answered: (right, ms) => {
+        change((s) => { const r = l.answer(queue, s[l.key], right, ms); queue = r.queue; s[l.key] = r.loop; });
         // With only a few words, a fanfare every round would be too much.
-        return studied.length >= 5 && !remaining(mine(), state.loop).length ? 'round over' : null;
+        return studied.length >= 5 && !remaining(mine(), state[l.key]).length ? 'round over' : null;
       },
       next: () => ask(word.id),
     });

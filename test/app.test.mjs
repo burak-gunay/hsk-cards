@@ -227,3 +227,42 @@ test('merging a backup keeps the newest result per word', async () => {
 test('the offline copy is up to date (if this fails, run npm run build)', () => {
   assert.equal(read('app/sw.js'), stampedWorker().src);
 });
+
+test('the harder loop checks missed words twice and rests words known fast', async () => {
+  const { newHardLoop, answerHard, nextHardRound, remaining } = await import('../app/js/loop.js');
+  const studied = deck.slice(0, 6);
+  let loop = newHardLoop(), queue = [...studied];
+  const asked = [];
+  while (queue.length) {
+    const w = queue[0];
+    asked.push(w.id);
+    const right = !(w === studied[1] && asked.filter((x) => x === w.id).length === 1);
+    ({ queue, loop } = answerHard(queue, loop, right, w === studied[0] ? 1000 : 9000));
+  }
+  assert.equal(asked.filter((x) => x === studied[1].id).length, 3); // missed, right, right again
+  assert.equal(remaining(studied, loop).length, 0);
+  ({ queue, loop } = nextHardRound(studied, loop));
+  assert.equal(queue.length, 6); // one quick answer is not enough to rest
+  while (queue.length) ({ queue, loop } = answerHard(queue, loop, true, queue[0] === studied[0] ? 1000 : 9000));
+  ({ queue, loop } = nextHardRound(studied, loop));
+  assert.deepEqual(loop.skip, [studied[0].id]);
+  assert.equal(queue.length, 5);
+  assert.ok(!queue.includes(studied[0]));
+  assert.equal(remaining(studied, loop).length, 5);
+  while (queue.length) ({ queue, loop } = answerHard(queue, loop, true, 9000));
+  ({ queue, loop } = nextHardRound(studied, loop));
+  assert.equal(queue.length, 6); // back after resting one round
+});
+
+test('harder wrong choices look or sound alike, and are never also right', async () => {
+  const { harderChoices } = await import('../app/js/alike.js');
+  const { overlaps } = await import('../app/js/answers.js');
+  for (const word of deck) {
+    const c = harderChoices(word, deck);
+    assert.equal(c.length, 3, word.id);
+    assert.equal(new Set([word.en, ...c.map((x) => x.en)]).size, 4, word.id);
+    assert.ok(c.every((x) => x.w !== word.w && !overlaps(x, word)), word.id);
+  }
+  const big = deck.find((w) => w.w === '大');
+  assert.ok(harderChoices(big, deck).some((x) => /[太天夫]/.test(x.w)));
+});

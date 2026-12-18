@@ -1,11 +1,11 @@
 // Progress lives in this device's storage and nowhere else.
 import { markKnown } from './srs.js';
-import { newLoop } from './loop.js';
+import { newLoop, newHardLoop } from './loop.js';
 
 const KEY = 'hsk-cards:v1';
 const DEFAULTS = { newPerDay: 10, front: 'hanzi', levels: ['1'], rate: 0.8, chimes: true };
 
-const blank = () => ({ version: 1, cards: {}, log: {}, loop: newLoop(), settings: { ...DEFAULTS } });
+const blank = () => ({ version: 1, cards: {}, log: {}, loop: newLoop(), recall: newHardLoop(), settings: { ...DEFAULTS } });
 
 function load() {
   try {
@@ -51,7 +51,7 @@ export const toggleKnown = (id) => change((s) => {
   setCard(s, id, card?.state === 'known' ? card.prev : markKnown(card, Date.now()));
 });
 
-export const reset = () => change((s) => { s.cards = {}; s.log = {}; s.loop = newLoop(); });
+export const reset = () => change((s) => { s.cards = {}; s.log = {}; s.loop = newLoop(); s.recall = newHardLoop(); });
 
 export const backup = () => JSON.stringify({ app: 'hsk-cards', ...state }, null, 1);
 

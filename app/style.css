@@ -43,6 +43,9 @@ h2 { font-size: 1.05rem; }
 .danger { color: var(--red); }
 
 .tip { border: 1.5px solid var(--green); border-radius: 14px; padding: 14px 16px; display: grid; gap: 4px; }
+.loop-kind { display: grid; gap: 12px; }
+.loop-kind + .loop-kind { border-top: 1px solid var(--line); padding-top: 18px; }
+.loop-kind h3 { font-size: 1.05rem; }
 .today, .loop { background: var(--sheet); border: 1px solid var(--line); border-radius: 18px; padding: 22px 20px 20px; display: grid; gap: 18px; }
 .counts { display: grid; grid-template-columns: 1fr 1fr; }
 .counts dt { color: var(--soft); }
