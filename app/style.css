@@ -101,9 +101,9 @@ mark { background: var(--mark); color: inherit; border-radius: 4px; padding: 0 2
 .tok.on { background: var(--grid); color: var(--sheet); }
 .pinyin .tok.mine { background: none; text-decoration: underline 2px var(--mark); text-underline-offset: 4px; }
 .pinyin .tok.on { background: var(--grid); color: var(--sheet); text-decoration: none; }
-.gloss { position: absolute; z-index: 3; max-width: min(20rem, 100%); display: grid; gap: 1px; padding: 8px 12px; border-radius: 10px;
+.word-tip { position: absolute; z-index: 3; max-width: min(20rem, 100%); display: grid; gap: 1px; padding: 8px 12px; border-radius: 10px;
   background: var(--ink); color: var(--paper); text-align: left; font-size: .92rem; line-height: 1.35; pointer-events: none; box-shadow: 0 4px 14px rgb(0 0 0 / .18); }
-.gloss strong { font-size: 1.15rem; font-weight: 500; } .gloss .pinyin { color: inherit; opacity: .8; }
+.word-tip strong { font-size: 1.15rem; font-weight: 500; } .word-tip .pinyin { color: inherit; opacity: .8; }
 .example .reveal { flex-basis: 100%; min-height: 0; }
 
 .below { display: grid; gap: 10px; }
@@ -175,3 +175,11 @@ input[type="checkbox"] { width: 24px; height: 24px; accent-color: var(--green); 
 #toast.show { opacity: 1; }
 @media (min-height: 800px) and (min-width: 700px) { .card { flex: 0 1 auto; padding: 48px 0 24px; } }
 @media (prefers-reduced-motion: reduce) { #toast { transition: none; } }
+
+.segments.three { grid-template-columns: repeat(3, 1fr); }
+.row:disabled { opacity: .5; }
+.stay { position: sticky; top: 0; z-index: 2; background: var(--paper); padding-top: env(safe-area-inset-top); }
+.deck-actions { display: flex; justify-content: space-between; margin: -8px 0 -12px; }
+.pick { display: grid; grid-template-columns: auto minmax(4.5rem, auto) 1fr; align-items: center; gap: 14px; padding: 10px 4px; min-height: 52px; cursor: pointer; }
+.pick strong { font-size: 1.3rem; font-weight: 500; }
+.pick input { width: 22px; height: 22px; accent-color: var(--green); }

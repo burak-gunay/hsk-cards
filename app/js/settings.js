@@ -19,9 +19,9 @@ export function home(view, levels, reload) {
     if (!picked) return;
     try {
       const incoming = JSON.parse(await picked.text());
-      let updated = 0;
-      change((s) => { const m = merge(s, incoming); s.cards = m.cards; s.log = m.log; updated = m.updated; });
-      toast(updated ? `Added progress for ${updated} words.` : 'This device was already up to date.');
+      let updated = 0, picked = 0;
+      change((s) => { const m = merge(s, incoming); s.cards = m.cards; s.log = m.log; s.deck = m.deck; ({ updated, picked } = m); });
+      toast(updated ? `Added progress for ${updated} words.` : picked ? `Added ${picked} words to your deck.` : 'This device was already up to date.');
     } catch (e) {
       toast(e instanceof SyntaxError ? "That file isn't an HSK Cards backup." : e.message);
     }

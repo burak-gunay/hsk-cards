@@ -1,6 +1,6 @@
 // Keeps a full copy of the app on the device. `npm run build` fills in these two lines.
-const VERSION = '34a3e69194';
-const FILES = ["./","data/glosses.json","data/hsk1.json","data/hsk2.json","data/hsk3.json","data/levels.json","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png","index.html","js/alike.js","js/answers.js","js/app.js","js/audio.js","js/dom.js","js/fanfare.js","js/loop.js","js/parts.js","js/quiz.js","js/settings.js","js/srs.js","js/store.js","js/study.js","js/words.js","manifest.webmanifest","style.css"];
+const VERSION = '07acf6d59c';
+const FILES = ["./","data/glosses.json","data/hsk1.json","data/hsk2.json","data/hsk3.json","data/levels.json","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png","index.html","js/alike.js","js/answers.js","js/app.js","js/audio.js","js/deck.js","js/dom.js","js/fanfare.js","js/loop.js","js/parts.js","js/quiz.js","js/settings.js","js/srs.js","js/store.js","js/study.js","js/words.js","manifest.webmanifest","style.css"];
 const PREFIX = 'hsk-cards-';
 const CACHE = PREFIX + VERSION;
 

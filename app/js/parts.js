@@ -53,7 +53,7 @@ function sentenceParts(word) {
 
 // Hovering (or tapping) a word in either line lights up both and shows its meaning.
 function explain(box, word) {
-  const tip = h('div.gloss', { role: 'status', hidden: true });
+  const tip = h('div.word-tip', { role: 'status', hidden: true });
   box.append(tip);
   let current = null;
   const show = (i) => {

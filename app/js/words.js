@@ -3,7 +3,7 @@ import { state, toggleKnown } from './store.js';
 import { group } from './srs.js';
 import { example, soundButton } from './parts.js';
 
-const plain = (s) => s.normalize('NFD').replace(/[\u0300-\u036f' ]/g, '').toLowerCase();
+export const plain = (s) => s.normalize('NFD').replace(/[\u0300-\u036f' ]/g, '').toLowerCase();
 const STATUS = { new: 'Not started', learning: 'Learning', learned: 'Learned', known: 'Marked as known' };
 const FILTERS = [['All', null], ['New', ['new']], ['Learning', ['learning']], ['Known', ['learned', 'known']]];
 

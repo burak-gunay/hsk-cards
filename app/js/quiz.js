@@ -4,6 +4,7 @@ import { shuffle, remaining, answer, nextRound, answerHard, nextHardRound } from
 import { harderChoices } from './alike.js';
 import { checkPinyin, checkMeaning, checkHanzi, typeable, wrongChoices, threeDifferent } from './answers.js';
 import { play, confetti, celebrate } from './fanfare.js';
+import { deckWords, choose } from './deck.js';
 import { grid, soundButton, sayWord } from './parts.js';
 
 const LENGTH = 10;
@@ -17,28 +18,47 @@ const KINDS = [
   { id: 'type-meaning', name: 'Type the meaning', note: 'Any listed meaning counts' },
 ];
 const badge = () => h('span.badge', null, 'HSK 1 exam');
-let everyWord = false;
 let streak = 0; // right answers in a row since this quiz was opened
 
 export function home(view, words) {
   const studied = words.filter((w) => state.cards[w.id]);
   const enough = studied.length >= LENGTH;
-  const pool = everyWord || !enough ? words : studied;
-  const choice = (label, value) => h('button', { type: 'button', 'aria-pressed': String((pool === words) === value), disabled: !value && !enough,
-    onclick: () => { everyWord = value; home(view, words); } }, label);
+  const deck = deckWords(words);
+  const pick = (key, value) => { change((s) => { s.settings[key] = value; }); home(view, words); };
+  const option = (key, now, value, label, disabled = false) => h('button', { type: 'button', 'aria-pressed': String(now === value), disabled, onclick: () => pick(key, value) }, label);
+  const chooseWords = () => choose(view, words, () => {
+    // Words were just picked, so practise those.
+    const from = deckWords(words).length ? 'deck' : 'studied';
+    change((s) => { s.settings.loopFrom = from; s.settings.quizFrom = from; });
+    home(view, words);
+    window.scrollTo(0, 0);
+  });
+
+  const loopFrom = state.settings.loopFrom;
+  const looped = loopFrom === 'deck' ? deck : studied;
+  let quizFrom = state.settings.quizFrom;
+  if ((quizFrom === 'deck' && !deck.length) || (quizFrom === 'studied' && !enough)) quizFrom = enough ? 'studied' : 'all';
+  const pool = { studied, deck, all: words }[quizFrom];
   render(view,
     h('header.top', null, h('h1', null, 'Quiz'), h('p', null, 'Quizzes are practice and don\'t change your review schedule.'),
       h('p.hsk1-note', null, badge(), ' The HSK 1 exam is listening and reading only, with pinyin printed, so these match it best. The others train recall, which you\'ll need for HSK 3 writing and for speaking.')),
-    h('section.loop', null, h('h2', null, 'All my words, on loop'),
-      studied.length ? null : h('p', null, 'Every word you have studied, round after round. Study a few words first.'),
-      LOOPS.map((l) => h('div.loop-kind', null, h('h3', null, l.name, l.hsk1 ? badge() : null), h('p', null, studied.length ? loopNote(studied, l) : l.note),
-        h('button.primary', { type: 'button', disabled: !studied.length, onclick: () => runLoop(view, words, l) },
-          remaining(studied, state[l.key]).length < studied.length || state[l.key].round > 1 ? 'Continue' : 'Start')))),
+    h('section.loop', null, h('h2', null, 'Words on loop'),
+      h('div.segments', { role: 'group', 'aria-label': 'Words to loop' },
+        option('loopFrom', loopFrom, 'studied', `Studied (${studied.length})`), option('loopFrom', loopFrom, 'deck', `My deck (${deck.length})`)),
+      loopFrom === 'deck' ? h('div.loop-kind', null,
+        deck.length ? null : h('p', null, 'Pick the words you want to practise, then go round and round just those.'),
+        h(`button.${deck.length ? 'secondary' : 'primary'}`, { type: 'button', onclick: chooseWords }, deck.length ? 'Change words' : 'Choose words'))
+        : studied.length ? null : h('p', null, 'Every word you have studied, round after round. Study a few words first.'),
+      (looped.length || loopFrom === 'studied') && LOOPS.map((l) => h('div.loop-kind', null, h('h3', null, l.name, l.hsk1 ? badge() : null), h('p', null, looped.length ? loopNote(looped, l, loopFrom) : l.note),
+        h('button.primary', { type: 'button', disabled: !looped.length, onclick: () => runLoop(view, words, l, loopFrom) },
+          remaining(looped, state[l.keys[loopFrom]]).length < looped.length || state[l.keys[loopFrom]].round > 1 ? 'Continue' : 'Start')))),
     h('h2', null, 'Ten questions'),
-    h('div.segments', { role: 'group', 'aria-label': 'Words to quiz' },
-      choice(enough ? `Studied (${studied.length})` : 'Studied (needs 10)', false), choice(`All (${words.length})`, true)),
+    h('div.segments.three', { role: 'group', 'aria-label': 'Words to quiz' },
+      option('quizFrom', quizFrom, 'studied', enough ? `Studied (${studied.length})` : 'Studied (needs 10)', !enough),
+      deck.length ? option('quizFrom', quizFrom, 'deck', `My deck (${deck.length})`) : h('button', { type: 'button', 'aria-pressed': 'false', onclick: chooseWords }, 'My deck'),
+      option('quizFrom', quizFrom, 'all', `All (${words.length})`)),
     h('ul.list', null, KINDS.map((k) => h('li', null,
-      h('button.row', { type: 'button', onclick: () => run(view, words, pool, k) }, h('strong', null, k.name, k.hsk1 ? badge() : null), h('span', null, k.note))))));
+      h('button.row', { type: 'button', disabled: !usable(pool, k).length, onclick: () => run(view, words, pool, k) }, h('strong', null, k.name, k.hsk1 ? badge() : null), h('span', null, k.note))))));
 }
 
 // Shows one question. `answered` runs once the answer is in (again if a typed answer is overruled), `next` when moving on.
@@ -131,17 +151,17 @@ function question(view, words, kind, word, { count, side = '', nextLabel, answer
 }
 
 const LOOPS = [
-  { key: 'loop', hsk1: true, name: 'Easier: pick the meaning', note: 'See characters and pinyin, choose the English. Missed words come back.',
+  { keys: { studied: 'loop', deck: 'deckLoop' }, hsk1: true, name: 'Easier: pick the meaning', note: 'See characters and pinyin, choose the English. Missed words come back.',
     kind: KINDS[0], answer: (q, l, right) => answer(q, l, right), nextRound },
-  { key: 'recall', name: 'Harder: pick the characters', note: 'See English, choose from look-alike and sound-alike characters. Missed words need two right answers; ones you know fast sit out a round.',
+  { keys: { studied: 'recall', deck: 'deckRecall' }, name: 'Harder: pick the characters', note: 'See English, choose from look-alike and sound-alike characters. Missed words need two right answers; ones you know fast sit out a round.',
     kind: KINDS[2], hard: true, answer: answerHard, nextRound: nextHardRound },
 ];
 
-// Words in this round: every studied word except those sitting it out.
+// Words in this round: every looped word except those sitting it out.
 const inRound = (studied, loop) => studied.filter((w) => !(loop.skip ?? []).includes(w.id)).length;
 
-const loopNote = (studied, l) => {
-  const loop = state[l.key];
+const loopNote = (studied, l, from) => {
+  const loop = state[l.keys[from]];
   const left = remaining(studied, loop).length;
   const total = inRound(studied, loop);
   const resting = studied.length - total;
@@ -149,27 +169,28 @@ const loopNote = (studied, l) => {
     : `Round ${loop.round}: ${total - left} of ${total} words done.${resting ? ` ${resting} you know well ${resting === 1 ? 'is' : 'are'} sitting this one out.` : ''}`;
 };
 
-function runLoop(view, words, l) {
+function runLoop(view, words, l, from) {
   streak = 0;
-  const mine = () => words.filter((w) => state.cards[w.id]);
+  const key = l.keys[from];
+  const mine = () => (from === 'deck' ? deckWords(words) : words.filter((w) => state.cards[w.id]));
   let queue = [];
 
   function ask(lastId) {
     const studied = mine();
     if (!studied.length) { home(view, words); return; }
-    if (!queue.length) queue = shuffle(remaining(studied, state[l.key]));
-    if (!queue.length) change((s) => { const r = l.nextRound(studied, s[l.key], lastId); queue = r.queue; s[l.key] = r.loop; });
+    if (!queue.length) queue = shuffle(remaining(studied, state[key]));
+    if (!queue.length) change((s) => { const r = l.nextRound(studied, s[key], lastId); queue = r.queue; s[key] = r.loop; });
     const word = queue[0];
-    const loop = state[l.key];
+    const loop = state[key];
     const total = inRound(studied, loop);
     question(view, words, l.kind, word, {
       hard: l.hard,
       count: `${Math.min(total, total - remaining(studied, loop).length + 1)} of ${total}`, side: `Round ${loop.round}`,
-      nextLabel: () => (remaining(mine(), state[l.key]).length ? 'Next' : `Start round ${state[l.key].round + 1}`),
+      nextLabel: () => (remaining(mine(), state[key]).length ? 'Next' : `Start round ${state[key].round + 1}`),
       answered: (right, ms) => {
-        change((s) => { const r = l.answer(queue, s[l.key], right, ms); queue = r.queue; s[l.key] = r.loop; });
+        change((s) => { const r = l.answer(queue, s[key], right, ms); queue = r.queue; s[key] = r.loop; });
         // With only a few words, a fanfare every round would be too much.
-        return studied.length >= 5 && !remaining(mine(), state[l.key]).length ? 'round over' : null;
+        return studied.length >= 5 && !remaining(mine(), state[key]).length ? 'round over' : null;
       },
       next: () => ask(word.id),
     });
@@ -177,9 +198,10 @@ function runLoop(view, words, l) {
   ask();
 }
 
+const usable = (pool, kind) => (kind.id === 'type-meaning' ? pool.filter(typeable) : pool);
+
 function run(view, words, pool, kind) {
-  const usable = kind.id === 'type-meaning' ? pool.filter(typeable) : pool;
-  const questions = shuffle(usable).slice(0, LENGTH);
+  const questions = shuffle(usable(pool, kind)).slice(0, LENGTH);
   const results = [];
   streak = 0;
 

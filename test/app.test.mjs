@@ -289,3 +289,11 @@ test('turning rush mode on brings forward words due later than a week', () => {
   assert.equal(plan([w], cards, 0, noon).due.length, 0);
   assert.equal(plan([w], cards, 0, noon, true).due.length, 1);
 });
+
+test('loading a backup adds its deck to the one here, and old backups without a deck still load', async () => {
+  const { merge } = await import('../app/js/store.js');
+  const base = { app: 'hsk-cards', version: 1, cards: {}, log: {} };
+  const here = { cards: {}, log: {}, deck: ['a', 'b'] };
+  assert.deepEqual(merge(here, { ...base, deck: ['b', 'c', 7] }).deck, ['a', 'b', 'c']);
+  assert.deepEqual(merge(here, base).deck, ['a', 'b']);
+});

@@ -3,9 +3,9 @@ import { markKnown } from './srs.js';
 import { newLoop, newHardLoop } from './loop.js';
 
 const KEY = 'hsk-cards:v1';
-const DEFAULTS = { newPerDay: 10, front: 'hanzi', levels: ['1'], rate: 0.8, chimes: true, rush: true };
+const DEFAULTS = { newPerDay: 10, front: 'hanzi', levels: ['1'], rate: 0.8, chimes: true, rush: true, loopFrom: 'studied', quizFrom: 'studied' };
 
-const blank = () => ({ version: 1, cards: {}, log: {}, loop: newLoop(), recall: newHardLoop(), settings: { ...DEFAULTS } });
+const blank = () => ({ version: 1, cards: {}, log: {}, loop: newLoop(), recall: newHardLoop(), deck: [], deckLoop: newLoop(), deckRecall: newHardLoop(), settings: { ...DEFAULTS } });
 
 function load() {
   try {
@@ -51,7 +51,11 @@ export const toggleKnown = (id) => change((s) => {
   setCard(s, id, card?.state === 'known' ? card.prev : markKnown(card, Date.now()));
 });
 
-export const reset = () => change((s) => { s.cards = {}; s.log = {}; s.loop = newLoop(); s.recall = newHardLoop(); });
+// The words picked for My deck are a choice, not progress, so they stay.
+export const reset = () => change((s) => {
+  s.cards = {}; s.log = {};
+  s.loop = newLoop(); s.recall = newHardLoop(); s.deckLoop = newLoop(); s.deckRecall = newHardLoop();
+});
 
 export const backup = () => JSON.stringify({ app: 'hsk-cards', ...state }, null, 1);
 
@@ -73,5 +77,7 @@ export function merge(current, incoming) {
   for (const [day, n] of Object.entries(incoming.log ?? {})) {
     log[day] = { fresh: Math.max(log[day]?.fresh ?? 0, n.fresh ?? 0), total: Math.max(log[day]?.total ?? 0, n.total ?? 0), got: Math.max(log[day]?.got ?? 0, n.got ?? 0) };
   }
-  return { cards, log, updated };
+  const picked = Array.isArray(incoming.deck) ? incoming.deck.filter((id) => typeof id === 'string') : [];
+  const deck = [...new Set([...(current.deck ?? []), ...picked])];
+  return { cards, log, deck, updated, picked: deck.length - (current.deck ?? []).length };
 }
