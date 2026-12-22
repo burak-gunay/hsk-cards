@@ -3,7 +3,7 @@ import { state, change } from './store.js';
 import { shuffle, remaining, answer, nextRound, answerHard, nextHardRound } from './loop.js';
 import { harderChoices } from './alike.js';
 import { checkPinyin, checkMeaning, checkHanzi, typeable, wrongChoices, threeDifferent } from './answers.js';
-import { play, confetti, celebrate } from './fanfare.js';
+import { confetti } from './fanfare.js';
 import { deckWords, choose } from './deck.js';
 import { grid, soundButton, sayWord } from './parts.js';
 
@@ -96,12 +96,11 @@ function question(view, words, kind, word, { count, side = '', nextLabel, answer
     go.scrollIntoView({ block: 'nearest' });
   };
 
-  // A chime for every answer, and confetti for every fifth right one in a row.
+  // Confetti for finishing a round and for every fifth right answer in a row.
   function cheer(right, roundOver) {
     streak = right ? streak + 1 : 0;
-    if (roundOver) { celebrate(); return; }
-    play(right ? 'right' : 'wrong', streak);
-    if (streak && streak % 5 === 0) confetti(24);
+    if (roundOver) confetti();
+    else if (streak && streak % 5 === 0) confetti(24);
   }
 
   if (typing) {
@@ -189,7 +188,7 @@ function runLoop(view, words, l, from) {
       nextLabel: () => (remaining(mine(), state[key]).length ? 'Next' : `Start round ${state[key].round + 1}`),
       answered: (right, ms) => {
         change((s) => { const r = l.answer(queue, s[key], right, ms); queue = r.queue; s[key] = r.loop; });
-        // With only a few words, a fanfare every round would be too much.
+        // With only a few words, confetti every round would be too much.
         return studied.length >= 5 && !remaining(mine(), state[key]).length ? 'round over' : null;
       },
       next: () => ask(word.id),
@@ -224,7 +223,7 @@ function run(view, words, pool, kind) {
       h('div.below', null,
         h('button.primary', { type: 'button', onclick: () => run(view, words, pool, kind) }, 'Another ten'),
         h('button.text', { type: 'button', onclick: () => home(view, words) }, 'All quizzes')));
-    if (score >= questions.length * 0.8) celebrate(); else play('done');
+    if (score >= questions.length * 0.8) confetti();
   }
 
   ask(0);

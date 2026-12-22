@@ -2,7 +2,6 @@ import { h, toast, show as render } from './dom.js';
 import { state, change, reset, backup, merge } from './store.js';
 import { dayKey } from './srs.js';
 import { say } from './parts.js';
-import { play } from './fanfare.js';
 
 export function home(view, levels, reload) {
   const set = (k, v) => change((s) => { s.settings[k] = v; });
@@ -35,9 +34,7 @@ export function home(view, levels, reload) {
       select('Front of card', 'front', [['hanzi', 'Characters'], ['both', 'Characters and pinyin'], ['pinyin', 'Pinyin'], ['english', 'English'], ['sound', 'Sound']]),
       h('label.field', null, h('span', null, 'Rush mode', h('small', null, 'Every word at least once a week. Missed words every day until you get them right three days in a row.')),
         h('input', { type: 'checkbox', checked: state.settings.rush, onchange: (e) => set('rush', e.target.checked) })),
-      select('Voice speed', 'rate', [[0.6, 'Slow'], [0.8, 'Relaxed'], [1, 'Normal']]),
-      h('label.field', null, h('span', null, 'Chimes', h('small', null, 'For quiz answers and finishing')),
-        h('input', { type: 'checkbox', checked: state.settings.chimes, onchange: (e) => { set('chimes', e.target.checked); play('right'); } }))),
+      select('Voice speed', 'rate', [[0.6, 'Slow'], [0.8, 'Relaxed'], [1, 'Normal']])),
     h('section.group', null,
       h('h2', null, 'Levels'),
       levels.map((l) => h('label.field', null, h('span', null, `HSK ${l.level}`, h('small', null, `${l.count} words`)),
